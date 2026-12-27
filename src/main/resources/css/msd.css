@@ -1,0 +1,50 @@
+/* MAHA MSD 3000 · EUROSYSTEM style — blue frame, yellow accent, chevron progress, dark measuring panel */
+.msd-root { -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; -fx-background-color: #e9eef4; -fx-font-size: 13px; }
+.msd-head { -fx-background-color: #00468c; -fx-padding: 8 16; }
+.msd-head .label { -fx-text-fill: white; }
+.msd-brand { -fx-font-size: 26px; -fx-font-weight: 900; -fx-background-color: #ffcc00; -fx-text-fill: #00468c !important; -fx-padding: 0 10; }
+.msd-sys { -fx-font-size: 13px; -fx-text-fill: #cfe0f2 !important; }
+.msd-vehicle { -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 0 16; }
+.msd-net { -fx-text-fill: #8ef0a8 !important; -fx-font-weight: bold; -fx-font-size: 12px; }
+.msd-net:off { -fx-text-fill: #ff8a8a !important; }
+.msd-clock { -fx-font-size: 16px; -fx-font-weight: bold; }
+.msd-dloc { -fx-font-weight: bold; }
+.msd-chevrons { -fx-background-color: #003366; -fx-padding: 6 12; }
+.msd-chev { -fx-background-color: #0b4f8f; -fx-text-fill: #cfe0f2; -fx-padding: 7 22 7 26; -fx-font-weight: bold; -fx-font-size: 14px;
+            -fx-shape: "M0,0 L90,0 L100,50 L90,100 L0,100 L10,50 Z"; -fx-min-width: 140; -fx-alignment: center; }
+.msd-chev.passed { -fx-background-color: #1d7f43; -fx-text-fill: white; }
+.msd-chev.failed { -fx-background-color: #c62828; -fx-text-fill: white; }
+.msd-chev.current { -fx-background-color: #ffcc00; -fx-text-fill: #00346a; }
+.msd-prompt { -fx-background-color: white; -fx-border-color: #ffcc00; -fx-border-width: 0 0 0 6; -fx-padding: 10 14; -fx-font-size: 15px;
+              -fx-font-weight: bold; -fx-text-fill: #00346a; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 6, 0, 0, 1); }
+.msd-measure { -fx-background-color: #0c1a2c; -fx-background-radius: 8; -fx-padding: 14; }
+.msd-m-name { -fx-text-fill: #9fb8d6; -fx-font-weight: bold; }
+.msd-box { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 6, 0, 0, 1); }
+.msd-boxtitle { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #00346a; }
+.msd-h { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #00346a; }
+.msd-val { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #00346a; }
+.msd-item { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #00346a; }
+.msd-muted { -fx-text-fill: #5f6f82; }
+.msd-fbar { -fx-background-color: #00346a; -fx-padding: 10 14; }
+.msd-fbar .msd-muted { -fx-text-fill: #9fb8d6; }
+.msd-fkey { -fx-background-color: #0b5aa8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-height: 46; -fx-padding: 0 18;
+            -fx-background-radius: 3; -fx-cursor: hand; -fx-border-color: #2b7fd0; -fx-border-radius: 3; }
+.msd-next { -fx-background-color: #ffcc00; -fx-text-fill: #00346a; -fx-border-color: #e6b800; }
+.msd-abort { -fx-background-color: #8b1d1d; -fx-border-color: #b52a2a; }
+.msd-fkey:disabled { -fx-opacity: 0.4; }
+.msd-primary { -fx-background-color: #00468c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 9 18; -fx-background-radius: 3; -fx-cursor: hand; }
+.msd-ghost { -fx-background-color: white; -fx-border-color: #9db0c6; -fx-border-radius: 3; -fx-padding: 8 14; -fx-font-size: 14px; -fx-cursor: hand; }
+.msd-table { -fx-font-size: 14px; }
+.msd-table .column-header .label { -fx-text-fill: #0b2a5b; -fx-font-weight: bold; }
+.msd-table .table-row-cell { -fx-cell-size: 34; }
+.msd-verdict { -fx-font-size: 26px; -fx-font-weight: bold; -fx-padding: 10 16; }
+.msd-verdict-ok { -fx-background-color: #dff3e6; -fx-text-fill: #1d7f43; }
+.msd-verdict-bad { -fx-background-color: #fde3e3; -fx-text-fill: #c62828; }
+.msd-th { -fx-font-weight: bold; -fx-text-fill: #5f6f82; }
+.msd-td { -fx-font-size: 16px; -fx-text-fill: #00346a; }
+.msd-ok { -fx-text-fill: #1d7f43; -fx-font-weight: bold; }
+.msd-warn { -fx-text-fill: #b86e00; -fx-font-weight: bold; }
+.msd-bad { -fx-text-fill: #c62828; -fx-font-weight: bold; }
+.msd-scroll, .msd-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.msd-toast { -fx-background-color: #00346a; -fx-text-fill: white; -fx-padding: 12 16; -fx-border-color: #ffcc00; -fx-border-width: 0 0 0 5; }
+.msd-fbar .slider { -fx-pref-width: 140; }

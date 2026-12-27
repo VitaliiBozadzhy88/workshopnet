@@ -1,0 +1,92 @@
+/* NEX·U· U·track style console — light web UI, red accent, U·tank and U·vision displays */
+.ut-root { -fx-background-color: #eef0f3; -fx-font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; -fx-font-size: 13px; }
+.ut-root .label { -fx-text-fill: #26292e; }
+.ut-head { -fx-background-color: white; -fx-padding: 0 22 0 0; -fx-pref-height: 62; }
+.ut-brandbox { -fx-background-color: #c8102e; -fx-padding: 0 22 0 22; -fx-pref-height: 62; }
+.ut-brand { -fx-text-fill: white !important; -fx-font-size: 24px; -fx-font-weight: 900; }
+.ut-brand-sub { -fx-text-fill: #ffd6dc !important; -fx-font-size: 15px; -fx-font-weight: bold; }
+.ut-redline { -fx-background-color: #c8102e; -fx-pref-height: 3; -fx-min-height: 3; }
+.ut-tab { -fx-background-color: transparent; -fx-text-fill: #4a5058; -fx-font-size: 14px; -fx-padding: 20 16 18 16; -fx-background-radius: 0;
+          -fx-border-color: transparent; -fx-border-width: 0 0 4 0; -fx-cursor: hand; }
+.ut-tab:hover { -fx-text-fill: #c8102e; }
+.ut-tab:selected { -fx-text-fill: #c8102e; -fx-font-weight: bold; -fx-border-color: transparent transparent #c8102e transparent; }
+.ut-net { -fx-background-color: #e6f6ec; -fx-text-fill: #1e8e3e !important; -fx-padding: 4 10 4 10; -fx-background-radius: 12; -fx-font-weight: bold; }
+.ut-net:off { -fx-background-color: #fde8ea; -fx-text-fill: #c8102e !important; }
+.ut-clock { -fx-font-size: 16px; -fx-font-weight: bold; }
+.ut-muted { -fx-text-fill: #737a84 !important; }
+.ut-strong { -fx-font-weight: bold; }
+.ut-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.ut-card { -fx-background-color: white; -fx-background-radius: 6; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2); }
+.ut-card-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+.ut-kpi { -fx-background-color: white; -fx-background-radius: 6; -fx-padding: 14 16 14 16; -fx-border-color: transparent transparent transparent #c8102e;
+          -fx-border-width: 0 0 0 4; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2); }
+.ut-kpi-v { -fx-font-size: 26px; -fx-font-weight: 900; }
+.ut-row { -fx-padding: 9 4 9 4; -fx-border-color: transparent transparent #eceef1 transparent; }
+.ut-state { -fx-padding: 2 8 2 8; -fx-background-radius: 10; -fx-background-color: #eef0f3; -fx-font-size: 11px; -fx-font-weight: bold; }
+.ut-state:busy { -fx-background-color: #c8102e; -fx-text-fill: white !important; }
+.ut-scroll, .ut-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+
+.cyl { -fx-padding: 6; -fx-cursor: hand; }
+.cyl-shell { -fx-fill: #e3e6ea; -fx-stroke: #b9bfc7; -fx-stroke-width: 1.5; }
+.cyl-pct { -fx-font-size: 15px; -fx-font-weight: 900; -fx-text-fill: #111 !important; -fx-effect: dropshadow(gaussian, white, 4, 0.8, 0, 0); }
+.cyl-name { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-alignment: center; }
+.al-ok { -fx-text-fill: #1e8e3e !important; -fx-font-weight: bold; -fx-font-size: 12px; }
+.al-low { -fx-text-fill: #d97706 !important; -fx-font-weight: bold; -fx-font-size: 12px; }
+.al-crit { -fx-text-fill: #c8102e !important; -fx-font-weight: bold; -fx-font-size: 12px; }
+
+.ut-list { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.ut-list .list-cell { -fx-background-color: white; -fx-padding: 10 10 10 12; -fx-border-color: transparent transparent #eceef1 transparent; }
+.ut-list .list-cell:selected { -fx-background-color: #fde8ea; -fx-border-color: transparent transparent #eceef1 #c8102e; -fx-border-width: 0 0 1 4; }
+.ut-list .list-cell:selected .label { -fx-text-fill: #26292e; }
+.ut-tag { -fx-padding: 1 7 1 7; -fx-background-radius: 3; -fx-font-size: 11px; -fx-font-weight: bold; }
+.tag-new { -fx-background-color: #e7f0ff; -fx-text-fill: #1d4ed8 !important; }
+.tag-mine { -fx-background-color: #e6f6ec; -fx-text-fill: #1e8e3e !important; }
+.tag-taken { -fx-background-color: #fff4e5; -fx-text-fill: #b45309 !important; }
+.tag-done { -fx-background-color: #eef0f3; -fx-text-fill: #737a84 !important; }
+
+.ut-seg { -fx-border-color: #c8102e; -fx-border-radius: 4; }
+.ut-seg-btn { -fx-background-color: white; -fx-text-fill: #c8102e; -fx-font-weight: bold; -fx-background-radius: 0; -fx-padding: 6 16 6 16; -fx-cursor: hand; }
+.ut-seg-btn:selected { -fx-background-color: #c8102e; -fx-text-fill: white; }
+.ut-stepno { -fx-background-color: #c8102e; -fx-text-fill: white !important; -fx-font-weight: bold; -fx-min-width: 24; -fx-min-height: 24;
+             -fx-alignment: center; -fx-background-radius: 12; }
+.ut-rec { -fx-text-fill: #1e8e3e !important; -fx-font-weight: bold; -fx-font-size: 14px; }
+.ut-warn { -fx-text-fill: #c8102e !important; -fx-font-weight: bold; }
+.ut-primary { -fx-background-color: #c8102e; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 18 10 18; -fx-background-radius: 4; -fx-cursor: hand; }
+.ut-primary:hover { -fx-background-color: #a50d26; }
+.ut-primary:disabled { -fx-opacity: 0.35; }
+.ut-ghost { -fx-background-color: white; -fx-text-fill: #26292e; -fx-border-color: #c3c8cf; -fx-border-radius: 4; -fx-padding: 9 16 9 16; -fx-cursor: hand; }
+.ut-ghost:disabled { -fx-opacity: 0.4; }
+
+/* U·vision handle */
+.uv-body { -fx-background-color: linear-gradient(to bottom, #2b2d31, #121315); -fx-background-radius: 22; -fx-padding: 16 18 18 18;
+           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 18, 0.1, 0, 6); }
+.uv-brand { -fx-text-fill: #ff4d5e !important; -fx-font-weight: 900; -fx-font-size: 14px; }
+.uv-lcd { -fx-background-color: linear-gradient(to bottom, #d9f1ff, #a9d8f5); -fx-background-radius: 6; -fx-padding: 10 12 10 12;
+          -fx-border-color: #0a0a0a; -fx-border-width: 3; -fx-border-radius: 6; }
+.uv-line { -fx-text-fill: #0b2233 !important; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 12px; -fx-font-weight: bold; }
+.uv-qty { -fx-text-fill: #04121c !important; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 52px; -fx-font-weight: bold; }
+.uv-unit { -fx-text-fill: #0b2233 !important; -fx-font-size: 18px; -fx-font-weight: bold; }
+.uv-bar > .bar { -fx-background-color: #0b2233; -fx-background-radius: 0; -fx-background-insets: 0; }
+.uv-bar > .track { -fx-background-color: rgba(11,34,51,0.15); -fx-background-radius: 0; }
+.uv-small { -fx-text-fill: #8a9099 !important; -fx-font-size: 11px; }
+.uv-trigger { -fx-background-color: linear-gradient(to bottom, #e3263f, #a50d26); -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: 900;
+              -fx-pref-height: 58; -fx-background-radius: 6; -fx-cursor: hand; }
+.uv-trigger:pressed { -fx-background-color: linear-gradient(to bottom, #22a559, #167a40); }
+.uv-trigger:disabled { -fx-opacity: 0.35; }
+
+/* U·tank module */
+.utank { -fx-background-color: #2b2d31; -fx-background-radius: 10; -fx-padding: 14; }
+.utd { -fx-background-color: linear-gradient(to bottom, #e9f7d8, #c9e7a6); -fx-background-radius: 4; -fx-padding: 10 12 10 12;
+       -fx-border-color: #0a0a0a; -fx-border-width: 3; -fx-border-radius: 4; -fx-pref-width: 270; }
+.utd-name { -fx-text-fill: #102a12 !important; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-weight: bold; }
+.utd-l { -fx-text-fill: #0a1f0b !important; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 30px; -fx-font-weight: bold; }
+.utd-bar > .bar { -fx-background-color: #1d3b1f; -fx-background-radius: 0; -fx-background-insets: 0; }
+.utd-bar > .track { -fx-background-color: rgba(16,42,18,0.12); -fx-background-radius: 0; }
+.utank .ut-ghost { -fx-background-color: #3a3d43; -fx-text-fill: white; -fx-border-color: #55595f; }
+
+.ut-table { -fx-background-color: white; -fx-border-color: #dfe2e6; }
+.ut-table .column-header, .ut-table .column-header-background, .ut-table .filler { -fx-background-color: #f6f7f9; }
+.ut-table .column-header .label { -fx-font-weight: bold; -fx-text-fill: #4a5058; }
+.ut-table .table-row-cell:selected { -fx-background-color: #c8102e; }
+.ut-toast { -fx-background-color: #26292e; -fx-text-fill: white !important; -fx-padding: 12 16 12 16; -fx-background-radius: 4;
+            -fx-border-color: #c8102e; -fx-border-width: 0 0 0 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 14, 0, 0, 4); }

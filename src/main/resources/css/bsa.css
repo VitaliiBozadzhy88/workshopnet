@@ -1,0 +1,61 @@
+/* Bosch BSA 43xx style — light Bosch frame, dark display unit with analogue dials */
+.bsa-root { -fx-font-family: "Arial", "Helvetica Neue", sans-serif; -fx-background-color: #eef1f4; -fx-font-size: 13px; }
+.bsa-header { -fx-background-color: white; -fx-padding: 8 18 8 18; -fx-border-color: transparent transparent #e20015 transparent; -fx-border-width: 0 0 4 0; }
+.bsa-brand { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #e20015; }
+.bsa-model { -fx-font-size: 12px; -fx-text-fill: #46525e; }
+.bsa-vehicle { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; -fx-padding: 0 0 0 24; }
+.bsa-net { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e8e3e; }
+.bsa-net:off { -fx-text-fill: #e20015; }
+.bsa-clock { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bsa-tabs { -fx-background-color: #2b3a4a; -fx-padding: 0 10 0 10; }
+.bsa-tab { -fx-background-color: transparent; -fx-text-fill: #d6dde5; -fx-font-size: 15px; -fx-padding: 10 22; -fx-background-radius: 0; -fx-cursor: hand; }
+.bsa-tab:hover { -fx-background-color: #3c4f63; }
+.bsa-tab-active { -fx-background-color: #eef1f4; -fx-text-fill: #1d2b39; -fx-font-weight: bold; }
+.bsa-h2 { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bsa-muted { -fx-text-fill: #5b6875; }
+.bsa-stepbar { -fx-padding: 4 0 4 0; }
+.bsa-step { -fx-background-color: #dfe5eb; -fx-text-fill: #46525e; -fx-font-size: 14px; -fx-padding: 6 14; -fx-background-radius: 14; }
+.bsa-step-active { -fx-background-color: #005691; -fx-text-fill: white; -fx-font-weight: bold; }
+.bsa-step-done { -fx-background-color: #d8efdf; -fx-text-fill: #1e7b3a; }
+.bsa-prompt { -fx-background-color: #fff4d6; -fx-border-color: #f0a020; -fx-border-width: 0 0 0 5; -fx-padding: 8 12; -fx-font-size: 15px;
+              -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bsa-unit { -fx-background-color: linear-gradient(to bottom, #3a4552, #232a33); -fx-background-radius: 10; -fx-padding: 16 20 16 20;
+            -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 12, 0.1, 0, 3); }
+.bsa-du-h { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.bsa-du-v { -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold; }
+.bsa-du-s { -fx-text-fill: #c4ccd5; -fx-font-size: 13px; }
+.bsa-diffbar { -fx-background-color: #11161c; -fx-border-color: #59636e; -fx-border-width: 2; }
+.bsa-difffill { -fx-background-color: #3ddc6a; }
+.bsa-difffill.warn { -fx-background-color: #f0a020; }
+.bsa-difffill.bad { -fx-background-color: #e20015; }
+.bsa-difflimit { -fx-background-color: #e20015; }
+.bsa-lcd { -fx-background-color: #0d1014; -fx-text-fill: #7CFC9A; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 14px;
+           -fx-font-weight: bold; -fx-padding: 3 8; -fx-background-radius: 4; -fx-min-width: 96; -fx-alignment: center-right; }
+.bsa-lcd:bad { -fx-text-fill: #ff5a5a; }
+.bsa-remote { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 12; -fx-border-color: #d5dbe2; -fx-border-radius: 8; }
+.bsa-rc { -fx-background-color: linear-gradient(to bottom, #f7f8fa, #d9dee4); -fx-text-fill: #1d2b39; -fx-font-weight: bold; -fx-font-size: 14px;
+          -fx-pref-height: 48; -fx-pref-width: 118; -fx-background-radius: 8; -fx-border-color: #aab4bf; -fx-border-radius: 8; -fx-cursor: hand; }
+.bsa-rc:pressed { -fx-background-color: #b8c2cc; }
+.bsa-rc-green { -fx-background-color: linear-gradient(to bottom, #3ccf6a, #1e8e3e); -fx-text-fill: white; -fx-border-color: #187234; }
+.bsa-rc-blue { -fx-background-color: linear-gradient(to bottom, #2b7bc0, #005691); -fx-text-fill: white; -fx-border-color: #00406c; }
+.bsa-rc-red { -fx-background-color: linear-gradient(to bottom, #ff3b4b, #c00012); -fx-text-fill: white; -fx-border-color: #900010; }
+.bsa-rc-pedal { -fx-background-color: linear-gradient(to bottom, #ffd24a, #f0a020); -fx-pref-width: 160; }
+.bsa-rc-pedal:pressed { -fx-background-color: #e20015; -fx-text-fill: white; }
+.bsa-rc:disabled { -fx-opacity: 0.4; }
+.bsa-table .column-header .label { -fx-font-weight: bold; }
+.bsa-primary { -fx-background-color: #005691; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 18; -fx-background-radius: 4; -fx-cursor: hand; }
+.bsa-primary:disabled { -fx-opacity: 0.4; }
+.bsa-ghost { -fx-background-color: white; -fx-border-color: #aab4bf; -fx-border-radius: 4; -fx-padding: 8 16; -fx-cursor: hand; }
+.bsa-panel { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 18; -fx-border-color: #d5dbe2; -fx-border-radius: 8; }
+.bsa-verdict { -fx-font-size: 26px; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 6; }
+.bsa-verdict.ok { -fx-background-color: #d8efdf; -fx-text-fill: #1e7b3a; }
+.bsa-verdict.bad { -fx-background-color: #fde2e4; -fx-text-fill: #c00012; }
+.bsa-th { -fx-font-weight: bold; -fx-text-fill: #46525e; }
+.bsa-ok { -fx-text-fill: #1e7b3a; -fx-font-weight: bold; }
+.bsa-bad { -fx-text-fill: #c00012; -fx-font-weight: bold; }
+.bsa-effbox { -fx-background-color: #f4f6f8; -fx-padding: 12 18; -fx-background-radius: 6; -fx-min-width: 240; }
+.bsa-eff { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1e7b3a; }
+.bsa-eff:bad { -fx-text-fill: #c00012; }
+.bsa-scroll, .bsa-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.bsa-toast { -fx-background-color: #1d2b39; -fx-text-fill: white; -fx-padding: 12 16; -fx-background-radius: 4; -fx-border-color: #e20015; -fx-border-width: 0 0 0 5; }
+.bsa-td { -fx-text-fill: #1d2b39; }

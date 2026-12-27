@@ -1,0 +1,42 @@
+/* MAHA LPS 3000 — Windows dyno software: title bar, status line, tree menu, light panels, F-key bar */
+.lps-root { -fx-font-family: "Segoe UI", "Arial", sans-serif; -fx-background-color: #e4e9ee; -fx-font-size: 13px; }
+.lps-title { -fx-background-color: linear-gradient(to bottom, #0067c5, #00509b); -fx-padding: 6 14; }
+.lps-brand { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-font-style: italic; }
+.lps-device { -fx-text-fill: #d6e8fb; -fx-font-weight: bold; -fx-font-size: 14px; }
+.lps-vehicle { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 0 0 0 16; }
+.lps-net { -fx-text-fill: #b9f5c9; -fx-font-size: 12px; -fx-font-weight: bold; }
+.lps-net:off { -fx-text-fill: #ffc4c4; }
+.lps-clock { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; }
+.lps-status { -fx-background-color: #263545; -fx-padding: 5 10; }
+.lps-status-field { -fx-background-color: #1b2733; -fx-text-fill: #9fe870; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 13px; -fx-padding: 3 10; -fx-background-radius: 3; }
+.lps-prompt { -fx-text-fill: #ffd54f; -fx-font-weight: bold; -fx-padding: 0 0 0 10; }
+.lps-tree { -fx-background-color: #f4f6f8; -fx-font-size: 13px; -fx-border-color: #c3ccd5; -fx-border-width: 0 1 0 0; }
+.lps-tree .tree-cell:selected { -fx-background-color: #0057a8; -fx-text-fill: white; }
+.lps-panel { -fx-background-color: white; -fx-padding: 14; -fx-border-color: #c3ccd5; }
+.lps-fbar { -fx-background-color: #263545; -fx-padding: 6 10; }
+.lps-fkey { -fx-background-color: linear-gradient(to bottom, #f3f5f7, #d3dae1); -fx-text-fill: #1c2a3a; -fx-font-size: 12px; -fx-text-alignment: center; -fx-background-radius: 3; -fx-padding: 4 8; -fx-cursor: hand; }
+.lps-fkey:disabled { -fx-opacity: 0.4; }
+.lps-fkey-main { -fx-background-color: linear-gradient(to bottom, #1d7fd6, #0057a8); -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 140; }
+.lps-h { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1c2a3a; }
+.lps-section { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0057a8; -fx-padding: 6 0 0 0; }
+.lps-muted { -fx-text-fill: #5d6b79; }
+.lps-th { -fx-font-weight: bold; -fx-text-fill: #46525e; }
+.lps-td { -fx-font-size: 14px; -fx-text-fill: #1c2a3a; }
+.lps-value { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0057a8; }
+.lps-gear { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #0057a8; -fx-min-width: 46; -fx-alignment: center; -fx-background-radius: 6; }
+.lps-ok { -fx-text-fill: #1e7b3a; -fx-font-weight: bold; }
+.lps-warn { -fx-text-fill: #b86e00; -fx-font-weight: bold; }
+.lps-bad { -fx-text-fill: #c62828; -fx-font-weight: bold; }
+.lps-alert { -fx-background-color: #fff4d6; -fx-border-color: #f0a020; -fx-border-width: 0 0 0 6; -fx-padding: 12; }
+.lps-table { -fx-font-size: 13px; }
+.lps-table .column-header .label { -fx-font-weight: bold; }
+.lps-primary { -fx-background-color: #0057a8; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 16; -fx-background-radius: 3; -fx-cursor: hand; }
+.lps-ghost { -fx-background-color: white; -fx-border-color: #9aa7b4; -fx-padding: 5 10; -fx-cursor: hand; }
+.lps-verdict { -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 10 16; }
+.lps-verdict-ok { -fx-background-color: #d8efdf; -fx-text-fill: #1e7b3a; }
+.lps-verdict-bad { -fx-background-color: #fde2e4; -fx-text-fill: #c62828; }
+.lps-toast { -fx-background-color: #263545; -fx-text-fill: white; -fx-padding: 12 16; -fx-border-color: #0067c5; -fx-border-width: 0 0 0 5; }
+.lps-log { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 12px; }
+.lps-scroll, .lps-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.lps-root .check-box, .lps-root .radio-button { -fx-text-fill: #1c2a3a; }
+.lps-root .progress-bar > .bar { -fx-background-color: #0057a8; -fx-background-insets: 0; }

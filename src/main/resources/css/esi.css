@@ -1,0 +1,48 @@
+/* Bosch ESI[tronic] 2.0 on KTS — white header with Bosch red line, dark-blue main tabs, F-key bar */
+.esi-root { -fx-font-family: "Arial", "Helvetica Neue", sans-serif; -fx-background-color: #eef1f4; -fx-font-size: 13px; }
+.esi-header { -fx-background-color: white; -fx-padding: 8 16; -fx-border-color: transparent transparent #e20015 transparent; -fx-border-width: 0 0 4 0; }
+.esi-brand { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #e20015; }
+.esi-app { -fx-font-size: 13px; -fx-text-fill: #46525e; -fx-font-weight: bold; }
+.esi-vehicle { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; -fx-padding: 0 0 0 20; }
+.esi-vci { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #005691; }
+.esi-net { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e8e3e; }
+.esi-net:off { -fx-text-fill: #e20015; }
+.esi-clock { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.esi-tabs { -fx-background-color: #2b3a4a; -fx-padding: 0 8; }
+.esi-tab { -fx-background-color: transparent; -fx-text-fill: #d6dde5; -fx-font-size: 14px; -fx-padding: 10 18; -fx-background-radius: 0; -fx-cursor: hand; }
+.esi-tab:hover { -fx-background-color: #3c4f63; }
+.esi-tab-active { -fx-background-color: #eef1f4; -fx-text-fill: #1d2b39; -fx-font-weight: bold; }
+.esi-subtab { -fx-background-color: #dfe5eb; -fx-text-fill: #1d2b39; -fx-padding: 7 12; -fx-background-radius: 3; -fx-cursor: hand; }
+.esi-subtab-active { -fx-background-color: #005691; -fx-text-fill: white; -fx-font-weight: bold; }
+.esi-prompt { -fx-background-color: #fff4d6; -fx-border-color: #f0a020; -fx-border-width: 0 0 0 5; -fx-padding: 7 12; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.esi-panel { -fx-background-color: white; -fx-padding: 14; -fx-border-color: #d5dbe2; }
+.esi-card { -fx-background-color: #f7f9fb; -fx-padding: 12; -fx-border-color: #d5dbe2; }
+.esi-fbar { -fx-background-color: #2b3a4a; -fx-padding: 6 10; }
+.esi-fkey { -fx-background-color: linear-gradient(to bottom, #f7f8fa, #d9dee4); -fx-text-fill: #1d2b39; -fx-font-size: 12px; -fx-padding: 4 12;
+            -fx-text-alignment: center; -fx-background-radius: 3; -fx-cursor: hand; -fx-min-width: 76; }
+.esi-fkey-main { -fx-background-color: linear-gradient(to bottom, #2b7bc0, #005691); -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 140; }
+.esi-fkey:disabled { -fx-opacity: 0.45; }
+.esi-h { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.esi-section { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #005691; -fx-padding: 6 0 0 0; }
+.esi-muted { -fx-text-fill: #5b6875; }
+.esi-th { -fx-font-weight: bold; -fx-text-fill: #46525e; }
+.esi-td { -fx-font-size: 14px; -fx-text-fill: #1d2b39; }
+.esi-value { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #005691; }
+.esi-value:bad { -fx-text-fill: #c00012; }
+.esi-ok { -fx-text-fill: #1e7b3a; -fx-font-weight: bold; }
+.esi-warn { -fx-text-fill: #b86e00; -fx-font-weight: bold; }
+.esi-bad { -fx-text-fill: #c00012; -fx-font-weight: bold; }
+.esi-table { -fx-font-size: 13px; }
+.esi-table .column-header .label { -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.esi-table .table-row-cell { -fx-cell-size: 30; }
+.esi-primary { -fx-background-color: #005691; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 3; -fx-cursor: hand; }
+.esi-primary:disabled { -fx-opacity: 0.45; }
+.esi-ghost { -fx-background-color: white; -fx-border-color: #aab4bf; -fx-padding: 7 14; -fx-cursor: hand; }
+.esi-verdict { -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 10 16; }
+.esi-verdict-ok { -fx-background-color: #d8efdf; -fx-text-fill: #1e7b3a; }
+.esi-verdict-bad { -fx-background-color: #fde2e4; -fx-text-fill: #c00012; }
+.esi-toast { -fx-background-color: #1d2b39; -fx-text-fill: white; -fx-padding: 12 16; -fx-border-color: #e20015; -fx-border-width: 0 0 0 5; }
+.esi-byte { -fx-background-color: #eef1f4; -fx-padding: 6 8; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 12px; }
+.esi-scroll, .esi-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.esi-root .progress-bar > .bar { -fx-background-color: #005691; -fx-background-insets: 0; }
+.esi-root .check-box, .esi-root .radio-button { -fx-text-fill: #1d2b39; }

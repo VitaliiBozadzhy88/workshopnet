@@ -1,0 +1,115 @@
+/* Bosch FWA 4430 / 4630 station — light industrial theme with red accent */
+.bosch-root { -fx-font-family: "Arial", "Helvetica Neue", sans-serif; -fx-background-color: #eef1f4; }
+
+.bosch-header {
+    -fx-background-color: white;
+    -fx-padding: 8 18 8 18;
+    -fx-border-color: transparent transparent #e20015 transparent;
+    -fx-border-width: 0 0 4 0;
+}
+.bosch-brand { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #e20015; -fx-letter-spacing: 2; }
+.bosch-model { -fx-font-size: 13px; -fx-text-fill: #46525e; }
+.bosch-vehicle { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bosch-raised { -fx-background-color: #f0a020; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 3 10; -fx-background-radius: 3; }
+.bosch-led { -fx-font-size: 12px; -fx-text-fill: #46525e; -fx-graphic-text-gap: 4; }
+.bosch-netman { -fx-font-size: 12px; -fx-font-weight: bold; }
+
+.bosch-program-tabs { -fx-background-color: #2b3a4a; -fx-padding: 0 10 0 10; -fx-spacing: 2; }
+.bosch-program-tab {
+    -fx-background-color: transparent; -fx-text-fill: #d6dde5; -fx-font-size: 15px;
+    -fx-padding: 10 20; -fx-background-radius: 0; -fx-cursor: hand;
+}
+.bosch-program-tab:hover { -fx-background-color: #3c4f63; }
+.bosch-program-tab-active { -fx-background-color: #eef1f4; -fx-text-fill: #1d2b39; -fx-font-weight: bold; }
+
+.bosch-step-bar { -fx-background-color: #eef1f4; -fx-padding: 10 16 6 16; -fx-alignment: center-left; }
+.bosch-step {
+    -fx-background-color: #dfe5eb; -fx-text-fill: #46525e; -fx-font-size: 14px;
+    -fx-padding: 6 14; -fx-background-radius: 14; -fx-cursor: hand;
+}
+.bosch-step-active { -fx-background-color: #005691; -fx-text-fill: white; -fx-font-weight: bold; }
+.bosch-step-done { -fx-background-color: #d3ecd5; -fx-text-fill: #1f7a2a; }
+.bosch-step-arrow { -fx-font-size: 18px; -fx-text-fill: #8a96a3; }
+
+.bosch-content { -fx-background-color: #eef1f4; }
+.bosch-scroll, .bosch-scroll > .viewport { -fx-background-color: #eef1f4; -fx-background: #eef1f4; }
+.bosch-page-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bosch-section { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #005691; }
+.bosch-note { -fx-font-size: 15px; -fx-text-fill: #46525e; }
+.bosch-spec-detail { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 13px; -fx-text-fill: #1d2b39;
+    -fx-background-color: white; -fx-padding: 10; -fx-border-color: #c5cdd5; }
+.bosch-check { -fx-font-size: 16px; }
+.bosch-row-name { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+
+.bosch-button {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #dfe5eb); -fx-border-color: #8a96a3;
+    -fx-border-radius: 3; -fx-background-radius: 3; -fx-font-size: 14px; -fx-padding: 7 16; -fx-cursor: hand;
+}
+.bosch-button:hover { -fx-background-color: linear-gradient(to bottom, #ffffff, #cfe0ef); }
+.bosch-button-primary {
+    -fx-background-color: #005691; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;
+    -fx-padding: 10 26; -fx-background-radius: 3; -fx-cursor: hand;
+}
+.bosch-button-primary:hover { -fx-background-color: #00457a; }
+
+.bosch-wheel-tile { -fx-background-color: white; -fx-border-color: #c5cdd5; -fx-padding: 14; -fx-min-width: 200; }
+.bosch-wheel-name { -fx-font-size: 16px; -fx-font-weight: bold; }
+.bosch-wheel-done { -fx-text-fill: #1f7a2a; -fx-font-weight: bold; }
+.bosch-wheel-todo { -fx-text-fill: #b00012; }
+
+/* measured value blocks */
+.bosch-axle-grid { -fx-background-color: white; -fx-border-color: #c5cdd5; }
+.bosch-block {
+    -fx-background-color: #f7f9fb; -fx-border-color: #c5cdd5; -fx-border-width: 1;
+    -fx-padding: 6 8 8 8; -fx-min-width: 166; -fx-max-width: 166;
+}
+.bosch-block:hover { -fx-border-color: #005691; }
+.bosch-block-active { -fx-border-color: #005691; -fx-border-width: 3; -fx-background-color: #e3eef8; }
+.bosch-block-caption { -fx-font-size: 12px; -fx-text-fill: #46525e; }
+.bosch-wrench { -fx-fill: #46525e; }
+.bosch-wrench:hover { -fx-fill: #005691; }
+.bosch-block-number { -fx-font-size: 30px; -fx-font-weight: bold; -fx-padding: 0 6; -fx-border-color: #c5cdd5; }
+.bosch-in { -fx-background-color: white; -fx-text-fill: #138a20; }
+.bosch-out { -fx-background-color: #e20015; -fx-text-fill: black; }
+.bosch-none { -fx-background-color: #e8ecf0; -fx-text-fill: #8a96a3; }
+.bosch-cell { -fx-padding: 3 12; -fx-font-size: 15px; -fx-font-weight: bold; }
+.bosch-result-ok { -fx-background-color: #2fae3a; -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 8 14; }
+.bosch-result-bad { -fx-background-color: #e20015; -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 8 14; }
+
+/* function key bar */
+.bosch-fkey-bar { -fx-background-color: #2b3a4a; -fx-padding: 6 8 6 8; -fx-min-height: 88; -fx-pref-height: 88; }
+.bosch-fkey {
+    -fx-background-color: linear-gradient(to bottom, #f7f9fb, #d4dbe2); -fx-background-radius: 3;
+    -fx-border-color: #1b2530; -fx-border-radius: 3; -fx-padding: 2 4; -fx-cursor: hand;
+}
+.bosch-fkey:hover { -fx-background-color: linear-gradient(to bottom, #ffffff, #cfe0ef); }
+.bosch-fkey:disabled { -fx-opacity: 0.45; }
+.bosch-fkey-on { -fx-background-color: linear-gradient(to bottom, #ffd27a, #f0a020); }
+.bosch-fkey-num { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #e20015; }
+.bosch-fkey-icon { -fx-font-size: 15px; -fx-text-fill: #1d2b39; }
+.bosch-fkey-text { -fx-font-size: 11px; -fx-text-fill: #1d2b39; -fx-text-alignment: center; }
+.bosch-status { -fx-background-color: #1b2530; -fx-text-fill: #e8ecf0; -fx-font-size: 14px; -fx-padding: 5 14; }
+
+.bosch-measure {
+    -fx-background-color: white; -fx-border-color: #005691; -fx-border-width: 2; -fx-padding: 18 26;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 14, 0, 0, 3);
+}
+.bosch-measure-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #005691; }
+.bosch-toast { -fx-background-color: rgba(29,43,57,0.92); -fx-text-fill: white; -fx-font-size: 15px; -fx-padding: 9 16; -fx-background-radius: 4; }
+
+/* reports */
+.report-page { -fx-background-color: white; }
+.report-head { -fx-background-color: #2b3a4a; -fx-border-color: transparent transparent #e20015 transparent; -fx-border-width: 0 0 3 0; }
+.report-brand { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.report-shop { -fx-text-fill: white; -fx-font-size: 13px; }
+.report-title { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.report-subtitle { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.report-key { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #46525e; }
+.report-val { -fx-font-size: 14px; -fx-text-fill: #1d2b39; }
+.report-table { -fx-border-color: #c5cdd5; }
+.report-th { -fx-background-color: #dfe5eb; -fx-font-weight: bold; -fx-padding: 6; -fx-alignment: center; }
+.report-td { -fx-padding: 5 8; -fx-font-size: 14px; -fx-border-color: #e3e8ed; -fx-border-width: 0 0 1 0; }
+.report-ok { -fx-background-color: white; -fx-text-fill: #138a20; -fx-font-weight: bold; }
+.report-bad { -fx-background-color: #e20015; -fx-text-fill: black; -fx-font-weight: bold; }
+.report-result-ok { -fx-background-color: #2fae3a; -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 10; }
+.report-result-bad { -fx-background-color: #e20015; -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 10; }

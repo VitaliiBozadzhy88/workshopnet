@@ -1,0 +1,55 @@
+/* Hella Gutmann mega macs X — light tablet UI, Hella Gutmann blue, left main menu, function tiles */
+.mmx-root { -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; -fx-background-color: #eef2f6; -fx-font-size: 13px; }
+.mmx-top { -fx-background-color: #00589c; -fx-padding: 8 16; }
+.mmx-brand { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.mmx-device { -fx-text-fill: #00589c; -fx-background-color: white; -fx-font-weight: bold; -fx-padding: 3 10; -fx-background-radius: 12; }
+.mmx-vehicle { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 0 0 0 18; }
+.mmx-vci, .mmx-net { -fx-text-fill: #cfe3f5; -fx-font-size: 12px; -fx-font-weight: bold; }
+.mmx-net:off { -fx-text-fill: #ffb3b3; }
+.mmx-clock { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; }
+.mmx-menu { -fx-background-color: #0b2a45; -fx-padding: 10 6; }
+.mmx-menu-btn { -fx-background-color: transparent; -fx-text-fill: #c9d8e6; -fx-font-size: 13px; -fx-padding: 10 4; -fx-text-alignment: center;
+                -fx-alignment: center; -fx-background-radius: 8; -fx-cursor: hand; }
+.mmx-menu-btn:hover { -fx-background-color: #143c60; }
+.mmx-menu-active { -fx-background-color: #00589c; -fx-text-fill: white; -fx-font-weight: bold; }
+.mmx-menu-foot { -fx-text-fill: #7f95a9; -fx-font-size: 11px; }
+.mmx-bottom { -fx-background-color: white; -fx-padding: 10 16; -fx-border-color: #d6dee6; -fx-border-width: 1 0 0 0; }
+.mmx-prompt { -fx-text-fill: #0b2a45; -fx-font-size: 14px; -fx-font-weight: bold; }
+.mmx-card { -fx-background-color: white; -fx-background-radius: 10; -fx-padding: 16; -fx-border-color: #d6dee6; -fx-border-radius: 10; }
+.mmx-tile { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 16; -fx-border-color: #d6dee6; -fx-border-radius: 12; -fx-cursor: hand;
+            -fx-effect: dropshadow(gaussian, rgba(0,40,80,0.10), 8, 0.1, 0, 2); }
+.mmx-tile:hover { -fx-border-color: #00589c; -fx-border-width: 2; }
+.mmx-tile-icon { -fx-text-fill: #00589c; -fx-font-size: 28px; -fx-font-weight: bold; }
+.mmx-tile-title { -fx-text-fill: #0b2a45; -fx-font-size: 16px; -fx-font-weight: bold; }
+.mmx-tile-sub { -fx-text-fill: #5a6b7b; -fx-font-size: 12px; }
+.mmx-tab { -fx-background-color: #e3e9ef; -fx-text-fill: #0b2a45; -fx-padding: 8 14; -fx-background-radius: 8 8 0 0; -fx-cursor: hand; }
+.mmx-tab-active { -fx-background-color: #00589c; -fx-text-fill: white; -fx-font-weight: bold; }
+.mmx-code { -fx-background-color: #d7262e; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 2 8; -fx-background-radius: 4; }
+.mmx-fault { -fx-background-color: #fff6f6; -fx-border-color: #f2c4c6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-cursor: hand; }
+.mmx-fault:hover { -fx-border-color: #d7262e; }
+.mmx-syslist .list-cell { -fx-padding: 9 10; -fx-font-size: 13px; }
+.mmx-sys-bad { -fx-text-fill: #d7262e; -fx-font-weight: bold; }
+.mmx-h { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0b2a45; }
+.mmx-section { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #00589c; -fx-padding: 6 0 0 0; }
+.mmx-muted { -fx-text-fill: #5a6b7b; }
+.mmx-th { -fx-font-weight: bold; -fx-text-fill: #5a6b7b; }
+.mmx-td { -fx-text-fill: #0b2a45; -fx-font-size: 14px; }
+.mmx-value { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #00589c; }
+.mmx-value:bad { -fx-text-fill: #d7262e; }
+.mmx-ok { -fx-text-fill: #2e9e4f; -fx-font-weight: bold; }
+.mmx-warn { -fx-text-fill: #c87800; -fx-font-weight: bold; }
+.mmx-bad { -fx-text-fill: #d7262e; -fx-font-weight: bold; }
+.mmx-table { -fx-font-size: 13px; }
+.mmx-table .column-header .label { -fx-font-weight: bold; -fx-text-fill: #0b2a45; }
+.mmx-table .table-row-cell { -fx-cell-size: 32; }
+.mmx-primary { -fx-background-color: #00589c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 9 20; -fx-background-radius: 20; -fx-cursor: hand; }
+.mmx-primary:disabled { -fx-opacity: 0.45; }
+.mmx-ghost { -fx-background-color: white; -fx-text-fill: #00589c; -fx-border-color: #00589c; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 8 16; -fx-cursor: hand; }
+.mmx-verdict { -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 8; }
+.mmx-verdict-ok { -fx-background-color: #ddf3e3; -fx-text-fill: #1e7b3a; }
+.mmx-verdict-bad { -fx-background-color: #fde2e4; -fx-text-fill: #b8141c; }
+.mmx-toast { -fx-background-color: #0b2a45; -fx-text-fill: white; -fx-padding: 12 16; -fx-background-radius: 8; }
+.mmx-byte { -fx-background-color: #eef2f6; -fx-padding: 6 8; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 12px; -fx-background-radius: 4; }
+.mmx-scroll, .mmx-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.mmx-root .progress-bar > .bar { -fx-background-color: #00589c; -fx-background-insets: 0; }
+.mmx-root .check-box, .mmx-root .radio-button { -fx-text-fill: #0b2a45; }

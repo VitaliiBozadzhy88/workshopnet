@@ -1,0 +1,47 @@
+/* Dometic WAECO ASC 5500 G — unit front: grey case, backlit blue LCD, membrane keys, printer */
+.asc-root { -fx-font-family: "Arial", "Helvetica Neue", sans-serif; -fx-background-color: #d9dde1; -fx-font-size: 13px; }
+.asc-top { -fx-background-color: #ffffff; -fx-padding: 8 16; -fx-border-color: transparent transparent #00a0e1 transparent; -fx-border-width: 0 0 4 0; }
+.asc-brand { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #003b71; }
+.asc-device { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #00a0e1; }
+.asc-vehicle { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; -fx-padding: 0 0 0 16; }
+.asc-net { -fx-text-fill: #1e8e3e; -fx-font-size: 12px; -fx-font-weight: bold; }
+.asc-net:off { -fx-text-fill: #c00012; }
+.asc-clock { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.asc-front { -fx-background-color: linear-gradient(to bottom, #5b6168, #3a3f45); -fx-background-radius: 18; -fx-padding: 24; -fx-border-color: #23272b; -fx-border-radius: 18; -fx-border-width: 3; }
+.asc-label { -fx-text-fill: #e8ecef; -fx-font-weight: bold; }
+.asc-lcd { -fx-background-color: #0d3f8a; -fx-padding: 14 18; -fx-background-radius: 6; -fx-border-color: #0a1d3c; -fx-border-width: 6; -fx-border-radius: 6;
+           -fx-effect: innershadow(gaussian, rgba(0,0,0,0.6), 8, 0.2, 0, 0); }
+.asc-lcd-line { -fx-font-family: "Monospaced"; -fx-font-size: 22px; -fx-text-fill: #eaf4ff; -fx-font-weight: bold; }
+.asc-key { -fx-background-color: linear-gradient(to bottom, #f4f5f6, #c9cdd1); -fx-text-fill: #1d2b39; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand; }
+.asc-key:pressed { -fx-background-color: #a9aeb3; }
+.asc-enter { -fx-background-color: linear-gradient(to bottom, #3fbf5f, #1e8e3e); -fx-text-fill: white; }
+.asc-stop { -fx-background-color: linear-gradient(to bottom, #ff5a5a, #c00012); -fx-text-fill: white; }
+.asc-paper { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 11px; }
+.asc-paper .list-cell { -fx-padding: 0 8; -fx-background-color: #fffef6; -fx-text-fill: #222; }
+.asc-side { -fx-background-color: white; }
+.asc-h { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #003b71; }
+.asc-section { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #00a0e1; -fx-padding: 6 0 0 0; }
+.asc-muted { -fx-text-fill: #5b6875; }
+.asc-th { -fx-font-weight: bold; -fx-text-fill: #46525e; }
+.asc-td { -fx-font-size: 14px; -fx-text-fill: #1d2b39; }
+.asc-value { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #003b71; }
+.asc-big { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #003b71; }
+.asc-step-icon { -fx-font-size: 15px; -fx-font-weight: bold; -fx-min-width: 22; }
+.asc-ok { -fx-text-fill: #1e7b3a; -fx-font-weight: bold; }
+.asc-warn { -fx-text-fill: #b86e00; -fx-font-weight: bold; }
+.asc-bad { -fx-text-fill: #c00012; -fx-font-weight: bold; }
+.asc-run { -fx-text-fill: #00a0e1; -fx-font-weight: bold; }
+.asc-alert { -fx-background-color: #fff4d6; -fx-border-color: #f0a020; -fx-border-width: 0 0 0 6; -fx-padding: 14; }
+.asc-table { -fx-font-size: 13px; }
+.asc-table .column-header .label { -fx-font-weight: bold; }
+.asc-table .table-row-cell { -fx-cell-size: 30; }
+.asc-primary { -fx-background-color: #00a0e1; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 4; -fx-cursor: hand; }
+.asc-ghost { -fx-background-color: white; -fx-border-color: #aab4bf; -fx-padding: 6 12; -fx-cursor: hand; -fx-border-radius: 4; }
+.asc-verdict { -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 10 16; }
+.asc-verdict-ok { -fx-background-color: #d8efdf; -fx-text-fill: #1e7b3a; }
+.asc-verdict-bad { -fx-background-color: #fde2e4; -fx-text-fill: #c00012; }
+.asc-toast { -fx-background-color: #003b71; -fx-text-fill: white; -fx-padding: 12 16; -fx-background-radius: 6; }
+.asc-log { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 12px; }
+.asc-scroll, .asc-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.asc-root .progress-bar > .bar { -fx-background-color: #00a0e1; -fx-background-insets: 0; }
+.asc-root .check-box, .asc-root .radio-button { -fx-text-fill: #1d2b39; }

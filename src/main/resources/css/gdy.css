@@ -1,0 +1,77 @@
+/* Generic Workshop-Net Dyno — WorkshopNet Aligner (ExpressAlign) look: navy title bar, silver thumb sidebar, lilac instruction strip, chrome buttons, green action */
+.gdy-root { -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; -fx-background-color: linear-gradient(to bottom, #d3d5dc 0%, #b9bcc6 60%, #a6a9b5 100%); -fx-font-size: 13px; }
+.gdy-top { -fx-background-color: linear-gradient(to bottom, #1d5296 0%, #164681 35%, #0e3868 70%, #0a305d 100%); -fx-padding: 8 16; -fx-border-color: #062246; -fx-border-width: 0 0 2 0; }
+.gdy-brand { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 3, 0.3, 0, 1); }
+.gdy-chip { -fx-background-color: transparent; -fx-text-fill: #dfe7ff; -fx-font-style: italic; -fx-font-size: 18px; -fx-font-weight: normal; -fx-padding: 0 14 0 4; -fx-border-color: transparent rgba(255,255,255,0.35) transparent transparent; -fx-border-width: 0 1 0 0; }
+.gdy-vehicle { -fx-text-fill: white; -fx-font-size: 19px; -fx-font-weight: bold; -fx-padding: 0 0 0 10; }
+.gdy-net { -fx-text-fill: #b6f5a8; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-color: rgba(0,0,0,0.25); -fx-background-radius: 10; -fx-padding: 3 10; }
+.gdy-net:off { -fx-text-fill: #ffc1c1; }
+.gdy-clock { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
+.gdy-prompt { -fx-background-color: linear-gradient(to bottom, #b4bdea 0%, #a8b2e2 45%, #9ba6d5 100%); -fx-text-fill: #0a0f2a; -fx-border-color: #6f7bb3; -fx-border-width: 0 0 1 0; -fx-padding: 9 18; -fx-font-size: 17px; -fx-font-weight: bold; }
+.gdy-nav, .gdy-tabs { -fx-background-color: linear-gradient(to bottom, #f1f1f6 0%, #dfe1ea 50%, #ccd0e0 100%); -fx-padding: 10 8; -fx-border-color: #6d7488; -fx-border-width: 0 1 0 0; -fx-spacing: 5; }
+.gdy-nav-head, .gdy-small { -fx-text-fill: #3c4256; -fx-font-size: 11px; -fx-font-weight: bold; }
+.gdy-nav-item, .gdy-nav-btn, .gdy-tab { -fx-background-color: linear-gradient(to bottom, #f3f3f5 0%, #e9e9ec 45%, #d6d6d9 100%); -fx-border-color: #9da0aa; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #1b2033; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 7 10; -fx-graphic-text-gap: 10; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 3, 0, 0, 1); }
+.gdy-nav-item:hover, .gdy-nav-btn:hover, .gdy-tab:hover { -fx-background-color: linear-gradient(to bottom, #ffffff 0%, #f0f0f3 50%, #dedfe3 100%); }
+.gdy-nav-active, .gdy-nav-active:hover, .gdy-tab-active, .gdy-tab-active:hover { -fx-background-color: linear-gradient(to bottom, #f7f5e2 0%, #f1efdc 45%, #dcdacb 100%); -fx-border-color: #f2df2a; -fx-border-width: 3.5; -fx-text-fill: #0a0f2a; }
+.gdy-nav-na { -fx-opacity: 0.55; }
+.gdy-right { -fx-background-color: linear-gradient(to right, #c1c4cf 0%, #dbdce1 100%); -fx-border-color: #6d7488; -fx-border-width: 0 0 0 1; }
+.gdy-card, .gdy-tile, .gdy-device, .gdy-paper, .gdy-meter { -fx-background-color: linear-gradient(to bottom, #fbfbfd 0%, #eef0f4 60%, #e4e6ec 100%); -fx-background-radius: 8; -fx-padding: 14; -fx-border-color: #8f93a3; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 8, 0, 0, 2); }
+.gdy-bottom { -fx-background-color: linear-gradient(to bottom, #eaecf2 0%, #d8dce7 50%, #c6cbdb 100%); -fx-padding: 10 16; -fx-min-height: 76; -fx-border-color: #6d7488; -fx-border-width: 1 0 0 0; -fx-spacing: 12; }
+.gdy-h { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #0a305d; }
+.gdy-section { -fx-font-weight: bold; -fx-text-fill: #164681; -fx-padding: 6 0 2 0; -fx-font-size: 14px; }
+.gdy-muted { -fx-text-fill: #4f566b; }
+.gdy-th { -fx-font-weight: bold; -fx-text-fill: #0a0f2a; -fx-background-color: #9faadd; -fx-padding: 3 6; }
+.gdy-td { -fx-font-size: 14px; -fx-text-fill: #1b2033; }
+.gdy-value { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-weight: bold; -fx-text-fill: #0a305d; }
+.gdy-big { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #0a305d; }
+.gdy-mono { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0a305d; }
+.gdy-ok { -fx-text-fill: #1b8f17; -fx-font-weight: bold; }
+.gdy-warn { -fx-text-fill: #b86e00; -fx-font-weight: bold; }
+.gdy-bad { -fx-text-fill: #d11a15; -fx-font-weight: bold; }
+.gdy-alert { -fx-background-color: linear-gradient(to bottom, #fffbe0 0%, #fff3b8 100%); -fx-border-color: #f2df2a #c9b600 #c9b600 #e0a800; -fx-border-width: 1 1 1 7; -fx-padding: 12; -fx-background-radius: 6; -fx-border-radius: 6; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 2); }
+.gdy-primary { -fx-background-color: linear-gradient(to bottom, #c9ffb9 0%, #a6fb91 30%, #3cee21 75%, #08ef04 100%); -fx-border-color: #0b7d05; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #062b04; -fx-font-weight: bold; -fx-font-size: 19px; -fx-padding: 10 26; -fx-min-height: 54; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 5, 0, 0, 2); }
+.gdy-primary:hover { -fx-background-color: linear-gradient(to bottom, #dcffcf 0%, #b7fca5 30%, #52f238 75%, #22f51e 100%); }
+.gdy-primary:disabled { -fx-opacity: 0.45; }
+.gdy-ghost, .gdy-stop, .gdy-run, .gdy-toggle { -fx-background-color: linear-gradient(to bottom, #f4f5f8 0%, #dee0e6 55%, #b5bac6 100%); -fx-border-color: #4a4f5c; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 14; -fx-text-fill: #0a0f2a; -fx-font-weight: bold; -fx-cursor: hand; }
+.gdy-ghost:hover, .gdy-run:hover, .gdy-toggle:hover { -fx-background-color: linear-gradient(to bottom, #ffffff 0%, #eceef2 55%, #c8ccd6 100%); }
+.gdy-bottom .gdy-ghost, .gdy-bottom .gdy-stop { -fx-font-size: 16px; -fx-padding: 10 20; -fx-min-height: 54; }
+.gdy-stop { -fx-background-color: linear-gradient(to bottom, #ffb3b0 0%, #f2504a 55%, #c4140f 100%); -fx-border-color: #7d0b08; -fx-text-fill: white; }
+.gdy-verdict { -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 10 18; -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-width: 2; }
+.gdy-verdict-ok { -fx-background-color: linear-gradient(to bottom, #d6ffd0 0%, #8ff27e 100%); -fx-text-fill: #0b5d06; -fx-border-color: #2fd02a; }
+.gdy-verdict-bad { -fx-background-color: linear-gradient(to bottom, #ffd9d7 0%, #ff8f8a 100%); -fx-text-fill: #7d0b08; -fx-border-color: #e3201b; }
+.gdy-verdict-open { -fx-background-color: linear-gradient(to bottom, #fff7c9 0%, #f2df2a 100%); -fx-text-fill: #4a3f00; -fx-border-color: #c9b600; }
+.gdy-toast { -fx-background-color: linear-gradient(to bottom, #164681 0%, #0a305d 100%); -fx-text-fill: white; -fx-padding: 12 16; -fx-background-radius: 6; -fx-border-color: #f2df2a; -fx-border-width: 0 0 0 5; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 2); }
+.gdy-table { -fx-font-size: 13px; }
+.gdy-table .column-header, .gdy-table .column-header-background, .gdy-table .filler { -fx-background-color: #9faadd; }
+.gdy-table .column-header .label { -fx-font-weight: bold; -fx-text-fill: #0a0f2a; }
+.gdy-table .table-row-cell:selected { -fx-background-color: #f2df2a; }
+.gdy-table .table-row-cell:selected .text { -fx-fill: #0a0f2a; }
+.gdy-log { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 12px; }
+.gdy-scroll, .gdy-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.gdy-root .gdy-top .label, .gdy-root .gdy-toast { -fx-text-fill: white; }
+.gdy-root .gdy-top .gdy-chip { -fx-text-fill: #dfe7ff; }
+.gdy-root .gdy-top .gdy-net { -fx-text-fill: #b6f5a8; }
+.gdy-root .gdy-top .gdy-net:off { -fx-text-fill: #ffc1c1; }
+.gdy-root .check-box, .gdy-root .radio-button { -fx-text-fill: #1b2033; }
+.gdy-root .progress-bar > .bar { -fx-background-color: linear-gradient(to bottom, #a6fb91, #08ef04); -fx-background-insets: 0; }
+.gdy-root .progress-bar > .track { -fx-background-color: #d6d8df; -fx-border-color: #8f93a3; }
+.gdy-root .wn-car { -fx-background-color: radial-gradient(center 50% 45%, radius 80%, #f2f3f6 0%, #c9ccd6 70%, #a9adba 100%); -fx-background-radius: 8; -fx-border-color: #8f93a3; -fx-border-radius: 8; }
+.gdy-root .wn-car-bar { -fx-background-color: linear-gradient(to bottom, #cfd1dc, #b6b9c7); -fx-padding: 5 8; -fx-background-radius: 8 8 0 0; -fx-spacing: 5; }
+.gdy-root .wn-car-title { -fx-font-weight: bold; -fx-text-fill: #0a0f2a; -fx-font-size: 13px; }
+.gdy-root .wn-car-btn { -fx-background-color: linear-gradient(to bottom, #fbfbfc, #d6d7de); -fx-border-color: #646a7a; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 2 7; -fx-font-size: 11px; -fx-font-weight: bold; -fx-cursor: hand; }
+.gdy-root .wn-car-btn:hover { -fx-background-color: linear-gradient(to bottom, #ffffff, #e6e7ec); }
+.gdy-root .wn-car-legend { -fx-font-size: 11px; -fx-text-fill: #2a3046; }
+
+/* app specific */
+.gdy-root .gdy-tile-name { -fx-text-fill: #9aa7b4; -fx-font-size: 12px; -fx-font-weight: bold; }
+.gdy-root .gdy-tile-value { -fx-text-fill: #ff7a1a; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 34px; -fx-font-weight: bold; }
+.gdy-root .gdy-tile-unit { -fx-text-fill: #9aa7b4; -fx-font-size: 12px; }
+.gdy-root .gdy-gear { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #0d1116; -fx-background-color: #ff7a1a; -fx-min-width: 46; -fx-alignment: center; -fx-background-radius: 6; }
+
+/* uniform button geometry (all content buttons one height, bottom bar one height) */
+.gdy-ghost, .gdy-stop, .gdy-run, .gdy-toggle, .gdy-panel-btn { -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40; -fx-font-size: 14px; -fx-padding: 0 16; }
+.gdy-panel-btn { -fx-background-color: linear-gradient(to bottom, #f4f5f8 0%, #dee0e6 55%, #b5bac6 100%); -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #0a0f2a; -fx-font-weight: bold; -fx-cursor: hand; -fx-alignment: center-left; }
+.gdy-primary { -fx-min-height: 40; -fx-pref-height: 40; -fx-max-height: 40; -fx-font-size: 15px; -fx-padding: 0 22; }
+.gdy-bottom .gdy-primary, .gdy-bottom .gdy-ghost, .gdy-bottom .gdy-stop { -fx-min-height: 56; -fx-pref-height: 56; -fx-max-height: 56; -fx-font-size: 18px; -fx-padding: 0 26; }
+.gdy-nav-item, .gdy-nav-btn, .gdy-tab { -fx-min-height: 46; -fx-pref-height: 46; -fx-max-height: 46; -fx-alignment: center-left; }
+.gdy-root .toggle-button { -fx-min-height: 40; -fx-pref-height: 40; -fx-font-weight: bold; }

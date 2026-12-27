@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{TITLE}}</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e5e9f0; font-family: "Helvetica Neue", Arial, sans-serif; color: #1f2430; font-size: 12px; }
+  .sheet { width: 794px; margin: 18px auto; background: #fff; padding: 34px 40px 28px; box-shadow: 0 4px 24px rgba(0,0,0,.25); }
+  .head { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid #2e3440; padding-bottom: 14px; }
+  .head .shop { flex: 1; }
+  .head .shop b { font-size: 18px; display: block; }
+  .head .shop span { color: #4c566a; display: block; line-height: 1.5; }
+  .head .doc { text-align: right; }
+  .head .doc .t { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
+  .head .doc .n { color: #4c566a; }
+  .verdict { margin: 16px 0; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 6px;
+             background: {{VERDICT_BG}}; border-left: 6px solid {{VERDICT_COLOR}}; }
+  .verdict .big { font-size: 22px; font-weight: 800; color: {{VERDICT_COLOR}}; }
+  .verdict .icon { width: 46px; height: 46px; border-radius: 8px; background: #2e3440; padding: 4px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .box { border: 1px solid #d8dee9; border-radius: 6px; padding: 10px 12px; }
+  .box h3 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: #5e81ac; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+  .kv span:nth-child(odd) { color: #4c566a; }
+  .kv span:nth-child(even) { font-weight: 600; }
+  h2 { font-size: 13px; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .8px; color: #2e3440; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #2e3440; color: #eceff4; font-weight: 600; text-align: left; padding: 6px 8px; font-size: 11px; }
+  td { padding: 5px 8px; border-bottom: 1px solid #e5e9f0; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.grp td { background: #eceff4; font-weight: 700; color: #4c566a; }
+  tr.bad td { background: #fff1f1; }
+  .ok { color: #2e7d32; font-weight: 700; }
+  .nok { color: #c62828; font-weight: 700; }
+  .equip { margin-top: 6px; color: #4c566a; line-height: 1.5; }
+  .notes { min-height: 40px; }
+  .sign { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; gap: 24px; }
+  .sign .who { flex: 1; }
+  .sign .line { border-top: 1px solid #2e3440; margin-top: 2px; padding-top: 4px; color: #4c566a; }
+  .stamp { width: 170px; height: 86px; border: 3px double #5e81ac; border-radius: 8px; color: #5e81ac; text-align: center;
+           transform: rotate(-6deg); padding-top: 10px; font-weight: 700; font-size: 11px; line-height: 1.5; }
+  .foot { margin-top: 22px; border-top: 1px solid #d8dee9; padding-top: 8px; color: #8a93a5; font-size: 10px; display: flex; justify-content: space-between; }
+  @media print { body { background: #fff; } .sheet { box-shadow: none; margin: 0; width: auto; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="head">
+    {{LOGO}}
+    <div class="shop">
+      <b>{{WORKSHOP_NAME}}</b>
+      <span>{{WORKSHOP_ADDRESS}}</span>
+      <span>{{WORKSHOP_PHONE}}</span>
+    </div>
+    <div class="doc">
+      <div class="t">{{TITLE}}</div>
+      <div class="n">Report No. {{REPORT_NO}}</div>
+      <div class="n">{{REPORT_DATE}}</div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <img class="icon" src="{{WORK_ICON}}" alt="">
+    <div>
+      <div class="big">{{RESULT}}</div>
+      <div>{{WORK_NAME}} · {{DID}} · order {{ORDER_NO}} position {{POSITION}}</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box"><h3>Customer</h3><div class="kv">
+      <span>Name</span><span>{{CUSTOMER_NAME}}</span>
+      <span>Customer No.</span><span>{{CUSTOMER_REF}}</span>
+      <span>Phone</span><span>{{CUSTOMER_PHONE}}</span>
+      <span>E-mail</span><span>{{CUSTOMER_EMAIL}}</span>
+      <span>Address</span><span>{{CUSTOMER_ADDRESS}}</span>
+    </div></div>
+    <div class="box"><h3>Vehicle</h3><div class="kv">
+      <span>Vehicle</span><span>{{VEHICLE}}</span>
+      <span>Plate</span><span>{{PLATE}}</span>
+      <span>VIN</span><span>{{VIN}}</span>
+      <span>Mileage</span><span>{{MILEAGE}}</span>
+      <span>Tyres</span><span>{{TYRES}}</span>
+      <span>Engine</span><span>{{ENGINE}}</span>
+    </div></div>
+    <div class="box"><h3>Inspection</h3><div class="kv">
+      <span>Equipment</span><span>{{EQUIPMENT}}</span>
+      <span>Station</span><span>{{STATION}}</span>
+      <span>Spec</span><span>{{SPEC}}</span>
+      <span>Started</span><span>{{STARTED}}</span>
+      <span>Finished</span><span>{{FINISHED}}</span>
+      <span>Advisor</span><span>{{ADVISOR}}</span>
+    </div></div>
+  </div>
+
+  <h2>Measurements</h2>
+  <table>
+    <thead><tr><th>Value</th><th style="text-align:right">Before</th><th style="text-align:right">After</th>
+      <th style="text-align:right">Min</th><th style="text-align:right">Max</th><th>Unit</th><th>Result</th></tr></thead>
+    <tbody>{{MEASUREMENT_ROWS}}</tbody>
+  </table>
+
+  <h2>Vehicle equipment</h2>
+  <div class="equip">{{VEHICLE_EQUIPMENT}}</div>
+
+  <h2>Remarks</h2>
+  <div class="box notes">{{REMARKS}}</div>
+
+  <div class="sign">
+    <div class="who">
+      {{SIGNATURE}}
+      <div class="line">{{TECHNICIAN}} · Master technician · {{FINISHED}}</div>
+    </div>
+    <div class="stamp">{{WORKSHOP_NAME}}<br>ELECTRONICALLY SIGNED<br>ID {{REPORT_NO}}</div>
+  </div>
+
+  <div class="foot">
+    <span>Generated by WorkshopNet Manager from NETMAN result {{REPORT_NO}}</span>
+    <span>{{GENERATED}}</span>
+  </div>
+</div>
+</body>
+</html>

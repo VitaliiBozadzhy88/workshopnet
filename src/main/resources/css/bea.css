@@ -1,0 +1,60 @@
+/* Bosch BEA PC style — light Bosch frame, step guide, value tiles */
+.bea-root { -fx-font-family: "Arial", "Helvetica Neue", sans-serif; -fx-background-color: #eef1f4; -fx-font-size: 13px; }
+.bea-header { -fx-background-color: white; -fx-padding: 8 18; -fx-border-color: transparent transparent #e20015 transparent; -fx-border-width: 0 0 4 0; }
+.bea-brand { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #e20015; }
+.bea-model { -fx-font-size: 12px; -fx-text-fill: #46525e; }
+.bea-vehicle { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; -fx-padding: 0 0 0 20; }
+.bea-net { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e8e3e; }
+.bea-net:off { -fx-text-fill: #e20015; }
+.bea-clock { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bea-left { -fx-background-color: #2b3a4a; -fx-padding: 16 12; }
+.bea-steps-title { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; }
+.bea-left .bea-muted { -fx-text-fill: #aeb9c5; }
+.bea-step { -fx-padding: 7 8; -fx-background-radius: 6; }
+.bea-step .label { -fx-text-fill: #d6dde5; -fx-font-size: 13px; }
+.bea-step.current { -fx-background-color: #eef1f4; }
+.bea-step.current .label { -fx-text-fill: #1d2b39; -fx-font-weight: bold; }
+.bea-step-icon { -fx-min-width: 26; -fx-min-height: 26; -fx-max-width: 26; -fx-max-height: 26; -fx-alignment: center; -fx-background-radius: 13;
+                 -fx-background-color: #46596d; -fx-font-weight: bold; -fx-font-size: 12px; }
+.bea-step .bea-step-icon.running { -fx-background-color: #005691; -fx-text-fill: white; }
+.bea-step .bea-step-icon.passed { -fx-background-color: #1e8e3e; -fx-text-fill: white; }
+.bea-step .bea-step-icon.failed { -fx-background-color: #e20015; -fx-text-fill: white; }
+.bea-prompt { -fx-background-color: #fff4d6; -fx-border-color: #f0a020; -fx-border-width: 0 0 0 5; -fx-padding: 9 12; -fx-font-size: 15px;
+              -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bea-tile { -fx-background-color: white; -fx-background-radius: 6; -fx-padding: 10 14; -fx-border-color: #d5dbe2 #d5dbe2 #d5dbe2 #9aa7b4;
+            -fx-border-width: 1 1 1 5; -fx-border-radius: 6; }
+.bea-tile:ok { -fx-border-color: #d5dbe2 #d5dbe2 #d5dbe2 #1e8e3e; }
+.bea-tile:bad { -fx-border-color: #d5dbe2 #d5dbe2 #d5dbe2 #e20015; -fx-background-color: #fff3f4; }
+.bea-tile-name { -fx-text-fill: #46525e; -fx-font-weight: bold; }
+.bea-tile-val { -fx-text-fill: #1d2b39; -fx-font-size: 34px; -fx-font-weight: bold; -fx-font-family: "Arial"; }
+.bea-tile:bad .bea-tile-val { -fx-text-fill: #c00012; }
+.bea-tile-unit { -fx-text-fill: #5b6875; -fx-font-size: 14px; }
+.bea-tile-lim { -fx-text-fill: #5b6875; -fx-font-size: 12px; }
+.bea-box { -fx-background-color: white; -fx-background-radius: 6; -fx-padding: 14; -fx-border-color: #d5dbe2; -fx-border-radius: 6; }
+.bea-boxtitle { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bea-h2 { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.bea-muted { -fx-text-fill: #5b6875; }
+.bea-row { -fx-padding: 6 0; -fx-border-color: transparent transparent #eceff2 transparent; }
+.bea-item { -fx-font-size: 14px; -fx-text-fill: #1d2b39; }
+.bea-tog { -fx-background-color: #eef1f4; -fx-border-color: #aab4bf; -fx-border-radius: 4; -fx-padding: 6 16; -fx-cursor: hand; }
+.bea-tog.ok:selected { -fx-background-color: #1e8e3e; -fx-text-fill: white; -fx-border-color: #1e8e3e; }
+.bea-tog.nok:selected { -fx-background-color: #e20015; -fx-text-fill: white; -fx-border-color: #e20015; }
+.bea-fbar { -fx-background-color: #2b3a4a; -fx-padding: 10 16; }
+.bea-fbar .bea-muted { -fx-text-fill: #aeb9c5; }
+.bea-fkey { -fx-background-color: linear-gradient(to bottom, #f7f8fa, #d9dee4); -fx-text-fill: #1d2b39; -fx-font-weight: bold; -fx-font-size: 14px;
+            -fx-pref-height: 44; -fx-padding: 0 18; -fx-background-radius: 6; -fx-cursor: hand; }
+.bea-next { -fx-background-color: linear-gradient(to bottom, #2b7bc0, #005691); -fx-text-fill: white; }
+.bea-throttle { -fx-background-color: linear-gradient(to bottom, #ffd24a, #f0a020); -fx-pref-width: 260; }
+.bea-throttle:pressed { -fx-background-color: #e20015; -fx-text-fill: white; }
+.bea-fkey:disabled { -fx-opacity: 0.4; }
+.bea-primary { -fx-background-color: #005691; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 18; -fx-background-radius: 4; -fx-cursor: hand; }
+.bea-ghost { -fx-background-color: white; -fx-border-color: #aab4bf; -fx-border-radius: 4; -fx-padding: 8 14; -fx-cursor: hand; }
+.bea-verdict { -fx-font-size: 26px; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 6; }
+.bea-verdict.ok { -fx-background-color: #d8efdf; -fx-text-fill: #1e7b3a; }
+.bea-verdict.bad { -fx-background-color: #fde2e4; -fx-text-fill: #c00012; }
+.bea-ok { -fx-text-fill: #1e7b3a; -fx-font-weight: bold; }
+.bea-bad { -fx-text-fill: #c00012; -fx-font-weight: bold; }
+.bea-scroll, .bea-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.bea-toast { -fx-background-color: #1d2b39; -fx-text-fill: white; -fx-padding: 12 16; -fx-background-radius: 4; -fx-border-color: #e20015; -fx-border-width: 0 0 0 5; }
+
+.bea-table .column-header .label { -fx-text-fill: #1f2a37; -fx-font-weight: bold; }

@@ -1,0 +1,49 @@
+/* Hunter SmartWeight Elite — deep blue graphics, white wheel model, orange weights, Hunter red */
+.hun-root { -fx-font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; -fx-background-color: linear-gradient(to bottom, #0a2038, #061526); -fx-font-size: 13px; }
+.hun-root .label { -fx-text-fill: #eaf2fb; }
+.hun-head { -fx-background-color: #04101d; -fx-padding: 9 16; }
+.hun-brand { -fx-font-size: 24px; -fx-font-weight: 900; -fx-text-fill: #e31837 !important; -fx-font-style: italic; }
+.hun-model { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #9fc3ea !important; }
+.hun-vehicle { -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 0 0 0 16; }
+.hun-net { -fx-text-fill: #35e07a !important; -fx-font-size: 12px; -fx-font-weight: bold; }
+.hun-net:off { -fx-text-fill: #ff6b6b !important; }
+.hun-clock { -fx-font-size: 16px; -fx-font-weight: bold; }
+.hun-prompt { -fx-background-color: #123a63; -fx-padding: 10 16; -fx-font-size: 15px; -fx-font-weight: bold; }
+.hun-screen { -fx-background-color: #0d2440; -fx-background-radius: 12; -fx-padding: 12; -fx-border-color: #1d4775; -fx-border-radius: 12; }
+.hun-card { -fx-background-color: #0f2b4c; -fx-background-radius: 12; -fx-padding: 14; -fx-border-color: #1d4775; -fx-border-radius: 12; }
+.hun-card-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #ff9f1c !important; }
+.hun-cell { -fx-background-color: #123a63; -fx-padding: 8 12; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 18; -fx-alignment: center; }
+.hun-cell:current { -fx-background-color: #ff9f1c; -fx-text-fill: #0a2038 !important; }
+.hun-cell:done { -fx-background-color: #1b6b3e; }
+.hun-cell:bad { -fx-background-color: #8a1f2b; }
+.hun-value { -fx-font-size: 17px; -fx-font-weight: bold; }
+.hun-savings { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #35e07a !important; }
+.hun-muted { -fx-text-fill: #8fb0d3 !important; }
+.hun-h { -fx-font-size: 18px; -fx-font-weight: bold; }
+.hun-bar-ok > .bar { -fx-background-color: #35e07a; -fx-background-insets: 0; }
+.hun-bar-bad > .bar { -fx-background-color: #ff4d4d; -fx-background-insets: 0; }
+.hun-bar-ok > .track, .hun-bar-bad > .track { -fx-background-color: #06121f; }
+.hun-keys { -fx-background-color: #04101d; -fx-padding: 10 12; }
+.hun-key { -fx-background-color: #123a63; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-pref-height: 52; -fx-padding: 0 18;
+           -fx-background-radius: 26; -fx-cursor: hand; -fx-border-color: #2a5d93; -fx-border-radius: 26; }
+.hun-key:pressed { -fx-background-color: #ff9f1c; -fx-text-fill: #0a2038; }
+.hun-key:disabled { -fx-opacity: 0.4; }
+.hun-go { -fx-background-color: #35b86a; -fx-border-color: #4fd884; -fx-min-width: 220; -fx-font-size: 17px; }
+.hun-cancel { -fx-text-fill: #ff8a8a; }
+.hun-primary { -fx-background-color: #35b86a; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 20; -fx-background-radius: 20; -fx-cursor: hand; }
+.hun-ghost { -fx-background-color: #123a63; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 9 18; -fx-background-radius: 20; -fx-cursor: hand; }
+.hun-table { -fx-control-inner-background: #0f2b4c; -fx-control-inner-background-alt: #12325a; -fx-table-cell-border-color: #1d4775; -fx-font-size: 14px;
+             -fx-selection-bar: #ff9f1c; -fx-selection-bar-non-focused: #c77a10; -fx-background-color: #0f2b4c; }
+.hun-table .column-header, .hun-table .column-header-background, .hun-table .filler { -fx-background-color: #04101d; }
+.hun-table .column-header .label { -fx-text-fill: #9fc3ea !important; -fx-font-weight: bold; }
+.hun-table .table-row-cell { -fx-cell-size: 36; }
+.hun-th { -fx-text-fill: #8fb0d3 !important; -fx-font-weight: bold; }
+.hun-td { -fx-font-size: 15px; }
+.hun-ok { -fx-text-fill: #35e07a !important; -fx-font-weight: bold; }
+.hun-bad { -fx-text-fill: #ff6b6b !important; -fx-font-weight: bold; }
+.hun-verdict { -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 10; }
+.hun-verdict-ok { -fx-background-color: #1b6b3e; }
+.hun-verdict-bad { -fx-background-color: #8a1f2b; }
+.hun-scroll, .hun-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.hun-toast { -fx-background-color: #eaf2fb; -fx-text-fill: #0a2038 !important; -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #ff9f1c; -fx-border-width: 0 0 0 5; }
+.hun-root .combo-box { -fx-base: #123a63; }

@@ -1,0 +1,63 @@
+/* MAHA EUROSYSTEM style — blue frame, yellow accent, chevron progress, bar meters */
+.mh-root { -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; -fx-background-color: #e9eef4; -fx-font-size: 13px; }
+.mh-head { -fx-background-color: #00468c; -fx-padding: 8 16; }
+.mh-head .label { -fx-text-fill: white; }
+.mh-brand { -fx-font-size: 26px; -fx-font-weight: 900; -fx-background-color: #ffcc00; -fx-text-fill: #00468c !important; -fx-padding: 0 10; }
+.mh-sys { -fx-font-size: 13px; -fx-text-fill: #cfe0f2 !important; }
+.mh-vehicle { -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 0 16; }
+.mh-net { -fx-text-fill: #8ef0a8 !important; -fx-font-weight: bold; -fx-font-size: 12px; }
+.mh-net:off { -fx-text-fill: #ff8a8a !important; }
+.mh-clock { -fx-font-size: 16px; -fx-font-weight: bold; }
+.mh-dloc { -fx-font-weight: bold; }
+.mh-chevrons { -fx-background-color: #003366; -fx-padding: 6 12; }
+.mh-chev { -fx-background-color: #0b4f8f; -fx-text-fill: #cfe0f2; -fx-padding: 7 16 7 22; -fx-font-weight: bold;
+           -fx-shape: "M0,0 L90,0 L100,50 L90,100 L0,100 L10,50 Z"; -fx-min-width: 104; -fx-alignment: center; }
+.mh-chev.passed { -fx-background-color: #1d7f43; -fx-text-fill: white; }
+.mh-chev.failed { -fx-background-color: #c62828; -fx-text-fill: white; }
+.mh-chev.current { -fx-background-color: #ffcc00; -fx-text-fill: #00346a; }
+.mh-chev-empty { -fx-text-fill: #cfe0f2; -fx-padding: 6 4; }
+.mh-prompt { -fx-background-color: white; -fx-border-color: #ffcc00; -fx-border-width: 0 0 0 6; -fx-padding: 10 14; -fx-font-size: 15px;
+             -fx-font-weight: bold; -fx-text-fill: #00346a; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 6, 0, 0, 1); }
+.mh-measure { -fx-background-color: #0c1a2c; -fx-background-radius: 8; -fx-padding: 14; }
+.mh-meter { -fx-background-color: #10243c; -fx-background-radius: 8; -fx-padding: 10; -fx-border-color: #1c3150; -fx-border-radius: 8; }
+.mh-meter:ok { -fx-border-color: #2fbf63; }
+.mh-meter:bad { -fx-border-color: #ff5252; -fx-border-width: 2; }
+.mh-m-name { -fx-text-fill: #9fb8d6; -fx-font-weight: bold; }
+.mh-m-val { -fx-text-fill: white; -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 26px; -fx-font-weight: bold; }
+.mh-meter:bad .mh-m-val { -fx-text-fill: #ff7070; }
+.mh-m-unit { -fx-text-fill: #7f9cc0; -fx-font-size: 12px; }
+.mh-m-track { -fx-background-color: #07111e; -fx-border-color: #24406a; -fx-border-width: 1; }
+.mh-m-fill { -fx-background-color: linear-gradient(to top, #0066cc, #33aaff); }
+.mh-meter:ok .mh-m-fill { -fx-background-color: linear-gradient(to top, #138a3e, #2fdc6f); }
+.mh-meter:bad .mh-m-fill { -fx-background-color: linear-gradient(to top, #a01818, #ff5252); }
+.mh-m-lim { -fx-text-fill: #ffcc00; -fx-font-size: 12px; -fx-font-weight: bold; }
+.mh-box { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 6, 0, 0, 1); }
+.mh-boxtitle { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #00346a; }
+.mh-h2 { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #00346a; }
+.mh-muted { -fx-text-fill: #5f6f82; }
+.mh-row { -fx-padding: 6 0; -fx-border-color: transparent transparent #e6ebf1 transparent; }
+.mh-item { -fx-font-size: 14px; }
+.mh-tog { -fx-background-color: #eef2f7; -fx-border-color: #9db0c6; -fx-border-radius: 3; -fx-padding: 6 16; -fx-cursor: hand; }
+.mh-tog.ok:selected { -fx-background-color: #1d7f43; -fx-text-fill: white; }
+.mh-tog.nok:selected { -fx-background-color: #c62828; -fx-text-fill: white; }
+.mh-fbar { -fx-background-color: #00346a; -fx-padding: 10 14; }
+.mh-fbar .mh-muted { -fx-text-fill: #9fb8d6; }
+.mh-fkey { -fx-background-color: #0b5aa8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-height: 46; -fx-padding: 0 18;
+           -fx-background-radius: 3; -fx-cursor: hand; -fx-border-color: #2b7fd0; -fx-border-radius: 3; }
+.mh-next { -fx-background-color: #ffcc00; -fx-text-fill: #00346a; -fx-border-color: #e6b800; }
+.mh-abort { -fx-background-color: #8b1d1d; -fx-border-color: #b52a2a; }
+.mh-gas { -fx-background-color: #2a6f3a; -fx-border-color: #3c9150; -fx-pref-width: 240; }
+.mh-gas:pressed { -fx-background-color: #ffcc00; -fx-text-fill: #00346a; }
+.mh-fkey:disabled { -fx-opacity: 0.4; }
+.mh-primary { -fx-background-color: #00468c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 18; -fx-background-radius: 3; -fx-cursor: hand; }
+.mh-ghost { -fx-background-color: white; -fx-border-color: #9db0c6; -fx-border-radius: 3; -fx-padding: 8 14; -fx-cursor: hand; }
+.mh-verdict { -fx-font-size: 26px; -fx-font-weight: bold; -fx-padding: 10 16; }
+.mh-verdict.ok { -fx-background-color: #dff3e6; -fx-text-fill: #1d7f43; }
+.mh-verdict.bad { -fx-background-color: #fde3e3; -fx-text-fill: #c62828; }
+.mh-ok { -fx-text-fill: #1d7f43; -fx-font-weight: bold; }
+.mh-bad { -fx-text-fill: #c62828; -fx-font-weight: bold; }
+.mh-scroll, .mh-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.mh-toast { -fx-background-color: #00346a; -fx-text-fill: white; -fx-padding: 12 16; -fx-border-color: #ffcc00; -fx-border-width: 0 0 0 5; }
+.mh-measure .slider .axis .tick-label { -fx-fill: #9fb8d6; }
+
+.mh-table .column-header .label { -fx-text-fill: #0b2a5b; -fx-font-weight: bold; }

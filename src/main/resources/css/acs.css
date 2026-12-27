@@ -1,0 +1,48 @@
+/* Bosch ACS 863 — dark grey unit display, white panels, Bosch red / blue accents, soft-key bar */
+.acs-root { -fx-font-family: "Arial", "Helvetica Neue", sans-serif; -fx-background-color: #e9edf1; -fx-font-size: 13px; }
+.acs-top { -fx-background-color: #2b3138; -fx-padding: 8 16; -fx-border-color: transparent transparent #e20015 transparent; -fx-border-width: 0 0 4 0; }
+.acs-brand { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #ff2a3b; }
+.acs-device { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; }
+.acs-vehicle { -fx-text-fill: #ffffff; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 0 0 0 16; }
+.acs-status { -fx-text-fill: #8fc3ff; -fx-font-size: 12px; }
+.acs-net { -fx-text-fill: #7ee08a; -fx-font-size: 12px; -fx-font-weight: bold; }
+.acs-net:off { -fx-text-fill: #ff7a7a; }
+.acs-clock { -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; }
+.acs-prompt { -fx-background-color: #fff4d6; -fx-border-color: #f0a020; -fx-border-width: 0 0 0 5; -fx-padding: 8 14; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.acs-panel { -fx-background-color: white; -fx-padding: 16; -fx-border-color: #d5dbe2; -fx-background-radius: 6; -fx-border-radius: 6; }
+.acs-tile { -fx-background-color: linear-gradient(to bottom, #ffffff, #eef2f6); -fx-border-color: #c9d2db; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14; -fx-cursor: hand; }
+.acs-tile:hover { -fx-border-color: #005691; -fx-border-width: 2; }
+.acs-tile-icon { -fx-font-size: 30px; -fx-text-fill: #005691; }
+.acs-tile-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.acs-tile-sub { -fx-font-size: 11px; -fx-text-fill: #5b6875; -fx-text-alignment: center; }
+.acs-softkeys { -fx-background-color: #2b3138; -fx-padding: 8 12; }
+.acs-key { -fx-background-color: linear-gradient(to bottom, #4a535d, #353c44); -fx-text-fill: white; -fx-font-size: 12px; -fx-text-alignment: center; -fx-background-radius: 6; -fx-padding: 6 10; -fx-cursor: hand; }
+.acs-key:disabled { -fx-opacity: 0.35; }
+.acs-key-ok { -fx-background-color: linear-gradient(to bottom, #2b7bc0, #005691); -fx-font-weight: bold; -fx-min-width: 130; }
+.acs-h { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.acs-section { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #005691; -fx-padding: 6 0 0 0; }
+.acs-muted { -fx-text-fill: #5b6875; }
+.acs-th { -fx-font-weight: bold; -fx-text-fill: #46525e; }
+.acs-td { -fx-font-size: 14px; -fx-text-fill: #1d2b39; }
+.acs-value { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #005691; }
+.acs-big { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: #005691; }
+.acs-step-icon { -fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 22; }
+.acs-ok { -fx-text-fill: #1e7b3a; -fx-font-weight: bold; }
+.acs-warn { -fx-text-fill: #b86e00; -fx-font-weight: bold; }
+.acs-bad { -fx-text-fill: #c00012; -fx-font-weight: bold; }
+.acs-run { -fx-text-fill: #005691; -fx-font-weight: bold; }
+.acs-alert { -fx-background-color: #fde8ea; -fx-border-color: #e20015; -fx-border-width: 0 0 0 6; -fx-padding: 14; }
+.acs-table { -fx-font-size: 13px; }
+.acs-table .column-header .label { -fx-font-weight: bold; -fx-text-fill: #1d2b39; }
+.acs-table .table-row-cell { -fx-cell-size: 30; }
+.acs-primary { -fx-background-color: #005691; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 4; -fx-cursor: hand; }
+.acs-ghost { -fx-background-color: white; -fx-border-color: #aab4bf; -fx-padding: 7 14; -fx-cursor: hand; -fx-border-radius: 4; }
+.acs-verdict { -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 10 16; }
+.acs-verdict-ok { -fx-background-color: #d8efdf; -fx-text-fill: #1e7b3a; }
+.acs-verdict-bad { -fx-background-color: #fde2e4; -fx-text-fill: #c00012; }
+.acs-toast { -fx-background-color: #1d2b39; -fx-text-fill: white; -fx-padding: 12 16; -fx-border-color: #e20015; -fx-border-width: 0 0 0 5; }
+.acs-paper, .acs-log { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 12px; }
+.acs-paper .list-cell { -fx-padding: 1 8; -fx-background-color: #fffdf5; }
+.acs-scroll, .acs-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.acs-root .progress-bar > .bar { -fx-background-color: #005691; -fx-background-insets: 0; }
+.acs-root .check-box, .acs-root .radio-button { -fx-text-fill: #1d2b39; }

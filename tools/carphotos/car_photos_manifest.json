@@ -1,0 +1,181 @@
+{
+ "audi_a4_avant_b9": {
+  "categories": [
+   "Audi A4 Avant B9",
+   "Audi A4 B9 Avant",
+   "Audi A4 (B9)"
+  ]
+ },
+ "audi_q5_fy": {
+  "categories": [
+   "Audi Q5 FY",
+   "Audi Q5 (FY)",
+   "Audi Q5 II"
+  ]
+ },
+ "bmw_g21": {
+  "categories": [
+   "BMW G21",
+   "BMW 3 Series Touring (G21)"
+  ]
+ },
+ "bmw_e65": {
+  "categories": [
+   "BMW E65"
+  ]
+ },
+ "bmw_x3_g01": {
+  "categories": [
+   "BMW G01",
+   "BMW X3 (G01)"
+  ]
+ },
+ "ford_focus_mk4_turnier": {
+  "categories": [
+   "Ford Focus IV Turnier",
+   "Ford Focus Mk4 Estate",
+   "Ford Focus (fourth generation) estate",
+   "Ford Focus Mk IV"
+  ]
+ },
+ "ford_galaxy_mk3": {
+  "categories": [
+   "Ford Galaxy (3rd generation)",
+   "Ford Galaxy III"
+  ]
+ },
+ "ford_transit_custom": {
+  "categories": [
+   "Ford Transit Custom (2017)",
+   "Ford Transit Custom (2012)"
+  ]
+ },
+ "mb_w168": {
+  "categories": [
+   "Mercedes-Benz W168"
+  ]
+ },
+ "mb_w177": {
+  "categories": [
+   "Mercedes-Benz W 177 (2018–2022)",
+   "Mercedes-Benz W177"
+  ]
+ },
+ "mb_s205": {
+  "categories": [
+   "Mercedes-Benz S205"
+  ]
+ },
+ "mb_w213": {
+  "categories": [
+   "Mercedes-Benz W213 (2016-2020)",
+   "Mercedes-Benz W213"
+  ]
+ },
+ "mb_sprinter_907": {
+  "categories": [
+   "Mercedes-Benz Sprinter (2018–)"
+  ]
+ },
+ "opel_astra_g": {
+  "categories": [
+   "Opel Astra G"
+  ]
+ },
+ "opel_corsa_f": {
+  "categories": [
+   "Opel Corsa F"
+  ]
+ },
+ "renault_kangoo_3": {
+  "categories": [
+   "Renault Kangoo III",
+   "Renault Kangoo (2021)"
+  ]
+ },
+ "renault_megane_scenic_1": {
+  "categories": [
+   "Renault Mégane Scénic I phase II",
+   "Renault Mégane Scénic I phase I"
+  ]
+ },
+ "skoda_enyaq": {
+  "categories": [
+   "Škoda Enyaq iV",
+   "Škoda Enyaq",
+   "Skoda Enyaq iV"
+  ]
+ },
+ "skoda_octavia_4_combi": {
+  "categories": [
+   "Škoda Octavia IV Combi",
+   "Škoda Octavia IV",
+   "Škoda Octavia NX"
+  ]
+ },
+ "toyota_rav4_xa50": {
+  "categories": [
+   "Toyota RAV4 (XA50)",
+   "Toyota RAV4 XA50",
+   "Toyota RAV4 V"
+  ]
+ },
+ "vw_golf_4": {
+  "categories": [
+   "Volkswagen Golf IV"
+  ]
+ },
+ "vw_golf_8": {
+  "categories": [
+   "Volkswagen Golf VIII"
+  ]
+ },
+ "vw_id4": {
+  "categories": [
+   "Volkswagen ID.4"
+  ]
+ },
+ "vw_passat_b8_variant": {
+  "categories": [
+   "Volkswagen Passat B8 Variant",
+   "Volkswagen Passat Variant B8",
+   "Volkswagen Passat B8"
+  ]
+ },
+ "vw_polo_6": {
+  "categories": [
+   "Volkswagen Polo VI"
+  ]
+ },
+ "vw_tiguan_2": {
+  "categories": [
+   "Volkswagen Tiguan II"
+  ]
+ },
+ "ford_galaxy_mk2": {
+  "categories": [
+   "Ford Galaxy (2nd generation)"
+  ]
+ },
+ "mb_s206": {
+  "categories": [
+   "Mercedes-Benz S206"
+  ]
+ },
+ "tesla_model3": {
+  "categories": [
+   "Tesla Model 3 (2017–2023)"
+  ]
+ },
+ "hyundai_tucson_nx4": {
+  "categories": [
+   "Hyundai Tucson (NX4)"
+  ]
+ },
+ "seat_leon_4_st": {
+  "categories": [
+   "SEAT Leon Mk4 ST",
+   "Cupra Leon Mk4 ST"
+  ]
+ }
+}

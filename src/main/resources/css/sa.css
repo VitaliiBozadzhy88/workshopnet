@@ -1,0 +1,67 @@
+/* Beissbarth SA 640 · ICperform style — dark touch UI, cyan accent */
+.sa-root { -fx-font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; -fx-background-color: #14181d; -fx-font-size: 13px; }
+.sa-root .label { -fx-text-fill: #eef2f5; }
+.sa-top { -fx-background-color: #0f1216; -fx-padding: 10 18; -fx-border-color: transparent transparent #00a6e0 transparent; -fx-border-width: 0 0 2 0; }
+.sa-brand { -fx-font-size: 24px; -fx-font-weight: bold; }
+.sa-chip { -fx-background-color: #00a6e0; -fx-text-fill: #04141c !important; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 14; }
+.sa-app { -fx-text-fill: #00a6e0 !important; -fx-font-weight: bold; -fx-font-size: 15px; }
+.sa-vehicle { -fx-font-size: 16px; -fx-padding: 0 0 0 18; -fx-font-weight: bold; }
+.sa-net { -fx-text-fill: #3ddc6a !important; -fx-font-weight: bold; -fx-font-size: 12px; }
+.sa-net:off { -fx-text-fill: #ff5a5a !important; }
+.sa-clock { -fx-font-size: 16px; -fx-font-weight: bold; }
+.sa-muted { -fx-text-fill: #8a96a3 !important; }
+.sa-h { -fx-font-size: 20px; -fx-font-weight: bold; }
+.sa-stepper { -fx-background-color: #0f1216; -fx-padding: 18 12; }
+.sa-step { -fx-padding: 10 12; -fx-background-radius: 12; -fx-cursor: hand; }
+.sa-step:hover { -fx-background-color: #1a1f25; }
+.sa-step-num { -fx-min-width: 32; -fx-min-height: 32; -fx-max-width: 32; -fx-max-height: 32; -fx-alignment: center; -fx-background-radius: 16;
+               -fx-background-color: #2a323b; -fx-text-fill: #9aa7b4 !important; -fx-font-weight: bold; -fx-font-size: 14px; }
+.sa-step-text { -fx-text-fill: #9aa7b4 !important; -fx-font-size: 16px; }
+.sa-step-active { -fx-background-color: #1e242b; }
+.sa-step-active .sa-step-num { -fx-background-color: #00a6e0; -fx-text-fill: #04141c !important; }
+.sa-step-active .sa-step-text { -fx-text-fill: white !important; -fx-font-weight: bold; }
+.sa-step-done .sa-step-num { -fx-background-color: #1d4a2c; -fx-text-fill: #3ddc6a !important; }
+.sa-step-done .sa-step-text { -fx-text-fill: #cfd8e0 !important; }
+.sa-prompt { -fx-background-color: #1e242b; -fx-background-radius: 10; -fx-padding: 12 16; -fx-font-size: 17px; -fx-font-weight: bold;
+             -fx-border-color: transparent transparent transparent #00a6e0; -fx-border-width: 0 0 0 5; }
+.sa-card { -fx-background-color: #1b2026; -fx-background-radius: 14; -fx-padding: 14 16; }
+.sa-card-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #cfd8e0 !important; }
+.sa-tile { -fx-background-color: #1b2026; -fx-background-radius: 12; -fx-padding: 10 14; }
+.sa-tile-v { -fx-font-size: 21px; -fx-font-weight: bold; }
+.sa-tile-v:bad { -fx-text-fill: #ff5a5a !important; }
+.sa-btn-big { -fx-font-size: 16px; -fx-font-weight: bold; -fx-pref-height: 58; -fx-min-width: 140; -fx-background-radius: 12; -fx-cursor: hand; -fx-padding: 0 22; }
+.sa-btn { -fx-background-color: #2a323b; -fx-text-fill: #eef2f5; }
+.sa-btn:hover { -fx-background-color: #343e49; }
+.sa-btn-primary { -fx-background-color: #00a6e0; -fx-text-fill: #04141c; -fx-min-width: 240; }
+.sa-btn-primary:hover { -fx-background-color: #21b9ef; }
+.sa-btn-danger { -fx-background-color: #3a1c21; -fx-text-fill: #ff6b75; }
+.sa-btn-big:disabled { -fx-opacity: 0.4; }
+.sa-primary { -fx-background-color: #00a6e0; -fx-text-fill: #04141c; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 10; -fx-padding: 10 20; -fx-cursor: hand; }
+.sa-ghost { -fx-background-color: #2a323b; -fx-text-fill: #eef2f5; -fx-font-size: 14px; -fx-background-radius: 10; -fx-padding: 10 18; -fx-cursor: hand; }
+.sa-table { -fx-background-color: #1b2026; -fx-control-inner-background: #1b2026; -fx-control-inner-background-alt: #1f252c; -fx-table-cell-border-color: #2a323b;
+            -fx-selection-bar: #13394a; -fx-selection-bar-non-focused: #13394a; -fx-font-size: 14px; -fx-background-radius: 12; -fx-border-color: #2a323b; -fx-border-radius: 12; }
+.sa-table .column-header, .sa-table .column-header-background, .sa-table .filler { -fx-background-color: #0f1216; }
+.sa-table .column-header .label { -fx-text-fill: #8a96a3 !important; -fx-font-weight: bold; }
+.sa-table .table-row-cell { -fx-cell-size: 38; }
+.sa-table .table-row-cell .text { -fx-fill: #eef2f5; }
+.sa-th { -fx-text-fill: #8a96a3 !important; -fx-font-weight: bold; -fx-font-size: 13px; }
+.sa-td { -fx-font-size: 16px; }
+.sa-ok { -fx-text-fill: #3ddc6a !important; -fx-font-weight: bold; }
+.sa-warn { -fx-text-fill: #f5a623 !important; -fx-font-weight: bold; }
+.sa-bad { -fx-text-fill: #ff5a5a !important; -fx-font-weight: bold; }
+.sa-verdict { -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 10 18; -fx-background-radius: 12; }
+.sa-verdict-ok { -fx-background-color: #1d4a2c; -fx-text-fill: #3ddc6a !important; }
+.sa-verdict-bad { -fx-background-color: #4a1d24; -fx-text-fill: #ff5a5a !important; }
+.sa-scroll, .sa-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.sa-toast { -fx-background-color: #eef2f5; -fx-text-fill: #14181d !important; -fx-padding: 12 16; -fx-background-radius: 8;
+            -fx-border-color: #00a6e0; -fx-border-width: 0 0 0 5; }
+.sa-root .combo-box, .sa-root .slider { -fx-base: #2a323b; }
+.sa-pad { -fx-background-color: #2a323b; -fx-text-fill: #eef2f5; -fx-font-size: 16px; -fx-background-radius: 8; -fx-cursor: hand; }
+.sa-pad:pressed { -fx-background-color: #00a6e0; -fx-text-fill: #04141c; }
+.sa-tile-v:good { -fx-text-fill: #3ddc6a !important; }
+.sa-root .progress-bar > .bar { -fx-background-color: #00a6e0; -fx-background-insets: 0; }
+.sa-root .progress-bar > .track { -fx-background-color: #0f1216; }
+.sa-cell { -fx-background-color: #2a323b; -fx-padding: 8 12; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 10; -fx-alignment: center; }
+.sa-cell:current { -fx-background-color: #00a6e0; -fx-text-fill: #04141c !important; }
+.sa-cell:done { -fx-background-color: #1d4a2c; -fx-text-fill: #3ddc6a !important; }
+.sa-cell:bad { -fx-background-color: #4a1d24; -fx-text-fill: #ff5a5a !important; }

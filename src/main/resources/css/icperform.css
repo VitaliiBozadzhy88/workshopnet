@@ -1,0 +1,70 @@
+/* Beissbarth BD / ICperform style — dark touch UI, cyan accent, column display */
+.ic-root { -fx-font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; -fx-background-color: #14181d; -fx-font-size: 13px; }
+.ic-root .label { -fx-text-fill: #eef2f5; }
+.ic-top { -fx-background-color: #0f1216; -fx-padding: 10 18; -fx-border-color: transparent transparent #00a6e0 transparent; -fx-border-width: 0 0 2 0; }
+.ic-brand { -fx-font-size: 24px; -fx-font-weight: bold; }
+.ic-chip { -fx-background-color: #00a6e0; -fx-text-fill: #04141c !important; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 14; }
+.ic-app { -fx-text-fill: #00a6e0 !important; -fx-font-weight: bold; -fx-font-size: 15px; }
+.ic-vehicle { -fx-font-size: 16px; -fx-padding: 0 0 0 18; }
+.ic-net { -fx-text-fill: #3ddc6a !important; -fx-font-weight: bold; -fx-font-size: 12px; }
+.ic-net:off { -fx-text-fill: #ff5a5a !important; }
+.ic-clock { -fx-font-size: 16px; -fx-font-weight: bold; }
+.ic-muted { -fx-text-fill: #8a96a3 !important; }
+.ic-strong { -fx-font-weight: bold; }
+.ic-strong:bad, .ic-tile-v:bad { -fx-text-fill: #ff5a5a !important; }
+.ic-h1 { -fx-font-size: 24px; -fx-font-weight: bold; }
+.ic-stepper { -fx-background-color: #0f1216; -fx-padding: 18 12; }
+.ic-step { -fx-padding: 10 12; -fx-background-radius: 12; -fx-cursor: hand; }
+.ic-step:hover { -fx-background-color: #1a1f25; }
+.ic-step-num { -fx-min-width: 32; -fx-min-height: 32; -fx-max-width: 32; -fx-max-height: 32; -fx-alignment: center; -fx-background-radius: 16;
+               -fx-background-color: #2a323b; -fx-text-fill: #9aa7b4 !important; -fx-font-weight: bold; -fx-font-size: 14px; }
+.ic-step-text { -fx-text-fill: #9aa7b4 !important; -fx-font-size: 16px; }
+.ic-step-active { -fx-background-color: #1e242b; }
+.ic-step-active .ic-step-num { -fx-background-color: #00a6e0; -fx-text-fill: #04141c !important; }
+.ic-step-active .ic-step-text { -fx-text-fill: white !important; -fx-font-weight: bold; }
+.ic-step-done .ic-step-num { -fx-background-color: #1d4a2c; -fx-text-fill: #3ddc6a !important; }
+.ic-step-done .ic-step-text { -fx-text-fill: #cfd8e0 !important; }
+.ic-check { -fx-text-fill: #eef2f5; }
+.ic-prompt { -fx-background-color: #1e242b; -fx-background-radius: 10; -fx-padding: 12 16; -fx-font-size: 17px; -fx-font-weight: bold;
+             -fx-border-color: transparent transparent transparent #00a6e0; -fx-border-width: 0 0 0 5; }
+.ic-card { -fx-background-color: #1b2026; -fx-background-radius: 14; -fx-padding: 14 16; }
+.ic-card-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #cfd8e0 !important; }
+.ic-col-track { -fx-background-color: #0f1216; -fx-background-radius: 8; -fx-border-color: #2a323b; -fx-border-radius: 8; -fx-border-width: 2; }
+.ic-col-fill { -fx-background-color: linear-gradient(to top, #007aa6, #00c3ff); -fx-background-radius: 0 0 6 6; }
+.ic-col-fill:slip { -fx-background-color: linear-gradient(to top, #b3001b, #ff3b4b); }
+.ic-col-peak { -fx-background-color: #f5a623; }
+.ic-col-v { -fx-font-family: "Menlo", "Consolas", monospace; -fx-font-size: 30px; -fx-font-weight: bold; }
+.ic-col-side { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #00a6e0 !important; }
+.ic-tile { -fx-background-color: #1b2026; -fx-background-radius: 12; -fx-padding: 10 14; }
+.ic-tile-v { -fx-font-size: 21px; -fx-font-weight: bold; }
+.ic-actions { -fx-padding: 4 0 0 0; }
+.ic-btn-big { -fx-font-size: 16px; -fx-font-weight: bold; -fx-pref-height: 58; -fx-min-width: 140; -fx-background-radius: 12; -fx-cursor: hand; -fx-padding: 0 20; }
+.ic-btn { -fx-background-color: #2a323b; -fx-text-fill: #eef2f5; }
+.ic-btn:hover { -fx-background-color: #343e49; }
+.ic-btn-primary { -fx-background-color: #00a6e0; -fx-text-fill: #04141c; }
+.ic-btn-primary:hover { -fx-background-color: #21b9ef; }
+.ic-btn-danger { -fx-background-color: #3a1c21; -fx-text-fill: #ff6b75; }
+.ic-btn-pedal { -fx-background-color: #f5a623; -fx-text-fill: #1b1405; -fx-min-width: 200; }
+.ic-btn-pedal:pressed { -fx-background-color: #ff3b4b; -fx-text-fill: white; }
+.ic-btn-big:disabled { -fx-opacity: 0.35; }
+.ic-list { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.ic-list .list-cell { -fx-background-color: transparent; -fx-padding: 4 0; }
+.ic-card-row { -fx-background-color: #1b2026; -fx-background-radius: 12; -fx-padding: 12 16; }
+.ic-list .list-cell:selected .ic-card-row { -fx-background-color: #13394a; -fx-border-color: #00a6e0; -fx-border-radius: 12; }
+.ic-plate { -fx-background-color: white; -fx-text-fill: #111 !important; -fx-font-weight: bold; -fx-padding: 2 8; -fx-background-radius: 3;
+            -fx-border-color: #111; -fx-border-radius: 3; }
+.ic-tag { -fx-padding: 2 9; -fx-background-radius: 10; -fx-font-size: 11px; -fx-font-weight: bold; }
+.ic-tag-new { -fx-background-color: rgba(0,166,224,0.2); -fx-text-fill: #4fd0ff !important; }
+.ic-tag-mine { -fx-background-color: rgba(61,220,106,0.18); -fx-text-fill: #3ddc6a !important; }
+.ic-tag-taken { -fx-background-color: rgba(245,166,35,0.18); -fx-text-fill: #f5a623 !important; }
+.ic-tag-done { -fx-background-color: #2a323b; -fx-text-fill: #9aa7b4 !important; }
+.ic-verdict { -fx-font-size: 22px; -fx-font-weight: bold; -fx-padding: 4 16; -fx-background-radius: 16; }
+.ic-verdict.ok { -fx-background-color: #1d4a2c; -fx-text-fill: #3ddc6a !important; }
+.ic-verdict.bad { -fx-background-color: #4a1d24; -fx-text-fill: #ff5a5a !important; }
+.ic-bar-ok > .bar { -fx-background-color: #3ddc6a; -fx-background-insets: 0; }
+.ic-bar-bad > .bar { -fx-background-color: #ff5a5a; -fx-background-insets: 0; }
+.ic-bar-ok > .track, .ic-bar-bad > .track { -fx-background-color: #0f1216; }
+.ic-scroll, .ic-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.ic-toast { -fx-background-color: #eef2f5; -fx-text-fill: #14181d !important; -fx-padding: 12 16; -fx-background-radius: 8;
+            -fx-border-color: #00a6e0; -fx-border-width: 0 0 0 5; }
+.ic-root .combo-box, .ic-root .slider { -fx-base: #2a323b; }
