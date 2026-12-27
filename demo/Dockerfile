@@ -19,15 +19,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && useradd -m -u 10001 demo
 COPY --from=build /src/target/classes /app/classes
 COPY --from=build /src/target/lib /app/lib
-COPY demo/start.sh demo/train.sh /app/
-RUN chmod +x /app/start.sh /app/train.sh && mkdir -p /work && chown demo:demo /work
-ENV JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false -Xmx768m"
-# warm JVM for every visitor: AOT cache trained on the real pages (JDK 25)
-RUN WORKSHOPNET_DEMO=1 /app/train.sh && chmod a+r /app/*.aot
+COPY demo/start.sh /app/start.sh
+RUN chmod +x /app/start.sh && mkdir -p /work && chown demo:demo /work
 USER demo
 WORKDIR /work
-# stations (also those the Manager opens as separate JVMs) use the station cache; start.sh gives the Manager its own
 ENV DISPLAY=:1 SCREEN=1600x900x24 STATION= VNC_PASSWORD= WORKSHOPNET_DEMO=1 \
-    JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false -Xmx768m -XX:AOTCache=/app/station.aot"
+    JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false -Xmx768m"
+# ready = the apps are up and warmed (start.sh writes /work/ready); ECS reads the same check
+HEALTHCHECK --interval=5s --timeout=2s --start-period=180s --retries=3 CMD test -f /work/ready
 EXPOSE 6080
 ENTRYPOINT ["/app/start.sh"]
