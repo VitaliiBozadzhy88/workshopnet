@@ -30,7 +30,7 @@ jobs:
       - name: Profile the UI thread (4 vCPU and 1 vCPU)
         run: |
           CPUS=4 demo/bench/profile.sh
-          for t in GtkNativeMainLoopThread ForkJoinPool pool-2; do echo "### $t"; java demo/bench/Summarize.java rec.jfr $t; done
+          for t in GtkNativeMainLoopThread ForkJoinPool pool-2; do echo "### $t (walk only)"; java demo/bench/Summarize.java rec.jfr $t walk.window; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: bench, path: "screen-*.png" }

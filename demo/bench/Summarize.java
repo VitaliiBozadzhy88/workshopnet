@@ -8,8 +8,12 @@ public class Summarize {
         Map<String, Integer> area = new TreeMap<>(), app = new HashMap<>(), top = new HashMap<>();
         Map<String, Integer> threads = new HashMap<>();
         int total = 0;
+        long from = 0, to = Long.MAX_VALUE;
+        if (a.length > 2) { String[] w = java.nio.file.Files.readString(Path.of(a[2])).trim().split(" "); from = Long.parseLong(w[0]); to = Long.parseLong(w[1]); }
         for (RecordedEvent e : RecordingFile.readAllEvents(Path.of(a[0]))) {
             if (!e.getEventType().getName().equals("jdk.ExecutionSample")) continue;
+            long ms = e.getStartTime().toEpochMilli();
+            if (ms < from || ms > to) continue;
             String th = e.getThread("sampledThread").getJavaName();
             threads.merge(th, 1, Integer::sum);
             if (th == null || !(th.startsWith(a.length > 1 ? a[1] : "GtkNativeMainLoopThread"))) continue;
