@@ -12,6 +12,6 @@ NAV="134,147 134,188 134,229 134,270 134,311 134,386 134,427"
 T0=$(date +%s.%N)
 for r in 1 2; do for p in $NAV; do docker exec prof xdotool mousemove ${p%,*} ${p#*,} click 1; sleep 1.5; done; done
 echo "walk took $(echo "$(date +%s.%N) - $T0" | bc) s"
-docker exec prof bash -c 'kill -TERM $(pgrep -f com.workshopnet.App)'; sleep 8
+docker exec prof pkill -TERM -f '[c]om.workshopnet/com.workshopnet.App' || true; sleep 8
 docker cp prof:/work/rec.jfr rec.jfr
 docker rm -f prof >/dev/null
