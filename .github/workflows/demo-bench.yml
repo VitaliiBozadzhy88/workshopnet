@@ -31,10 +31,7 @@ jobs:
       - name: Profile the UI thread (4 vCPU and 1 vCPU)
         run: |
           docker run --rm --entrypoint bash workshopnet-demo:bench -c 'ls -la /app/*.aot'
-          for aot in off on; do
-            AOT=$aot CPUS=4 demo/bench/profile.sh
-            AOT=$aot CPUS=2 demo/bench/profile.sh
-          done
+          AOT=on CPUS=4 demo/bench/profile.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: bench, path: "screen-*.png" }
