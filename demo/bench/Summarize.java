@@ -12,7 +12,7 @@ public class Summarize {
             if (!e.getEventType().getName().equals("jdk.ExecutionSample")) continue;
             String th = e.getThread("sampledThread").getJavaName();
             threads.merge(th, 1, Integer::sum);
-            if (th == null || !th.startsWith("JavaFX Application Thread") && !th.startsWith("QuantumRenderer")) continue;
+            if (th == null || !(th.startsWith(a.length > 1 ? a[1] : "GtkNativeMainLoopThread"))) continue;
             total++;
             List<RecordedFrame> f = e.getStackTrace().getFrames();
             String first = f.isEmpty() ? "?" : f.get(0).getMethod().getType().getName() + "." + f.get(0).getMethod().getName();
@@ -35,12 +35,12 @@ public class Summarize {
             area.merge(ar, 1, Integer::sum);
             if (firstApp != null) app.merge(firstApp, 1, Integer::sum);
         }
-        System.out.println("UI+render thread samples: " + total + " (~" + total * 10 + " ms of CPU)");
+        System.out.println((a.length > 1 ? a[1] : "GtkNativeMainLoopThread") + " samples: " + total + " (~" + total * 10 + " ms of CPU)");
         int t = total;
         area.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
             .forEach(e -> System.out.printf("  %-22s %5.1f %%%n", e.getKey(), 100.0 * e.getValue() / t));
         System.out.println("Top application frames:");
-        app.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(12)
+        app.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(20)
             .forEach(e -> System.out.printf("  %5.1f %%  %s%n", 100.0 * e.getValue() / t, e.getKey()));
         System.out.println("Top leaf frames:");
         top.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(12)

@@ -20,7 +20,7 @@ jobs:
         run: |
           echo "| variant | first walk (cold) | next walks (warm) | idle CPU / memory |" > bench-results.md
           echo "|---|---|---|---|" >> bench-results.md
-          demo/bench/run.sh sw-1600 -e WORKSHOPNET_DEMO=1 -e JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false $LOG"
+          #demo/bench/run.sh sw-1600 -e WORKSHOPNET_DEMO=1 -e JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false $LOG"
           #demo/bench/run.sh es2-llvmpipe-1600 -e WORKSHOPNET_DEMO=1 -e GALLIUM_DRIVER=llvmpipe -e LP_NUM_THREADS=4 \
           #  -e JDK_JAVA_OPTIONS="-Dprism.order=es2 -Dprism.forceGPU=true -Dprism.verbose=true $LOG"
           #demo/bench/run.sh sw-1440 -e WORKSHOPNET_DEMO=1 -e SCREEN=1440x810x24 -e JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false $LOG"
@@ -29,7 +29,8 @@ jobs:
         with: { distribution: temurin, java-version: "25" }
       - name: Profile the UI thread (4 vCPU and 1 vCPU)
         run: |
-          for c in 4 1; do CPUS=$c demo/bench/profile.sh; echo "### $c vCPU"; java demo/bench/Summarize.java rec.jfr; done
+          CPUS=4 demo/bench/profile.sh
+          for t in GtkNativeMainLoopThread ForkJoinPool pool-2; do echo "### $t"; java demo/bench/Summarize.java rec.jfr $t; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: bench, path: "screen-*.png" }
