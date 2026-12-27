@@ -5,7 +5,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 jobs:
   build:
@@ -43,11 +43,18 @@ jobs:
             screen.png
             windows.txt
             logs.txt
-      - name: Publish the image
+      - name: AWS credentials (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::337909772429:role/workshopnet-demo-push
+          aws-region: eu-north-1
+      - name: Publish the image to ECR (main only)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          IMG=ghcr.io/vitaliibozadzhy88/workshopnet-demo
+          REG=337909772429.dkr.ecr.eu-north-1.amazonaws.com
+          aws ecr get-login-password | docker login --username AWS --password-stdin $REG
+          IMG=$REG/workshopnet-demo
           docker tag workshopnet-demo:ci $IMG:${{ github.sha }}
           docker tag workshopnet-demo:ci $IMG:latest
           docker push $IMG:${{ github.sha }}

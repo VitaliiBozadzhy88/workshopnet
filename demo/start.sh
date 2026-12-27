@@ -3,6 +3,11 @@
 set -euo pipefail
 export HOME=/work
 
+# Backstop: the container ends itself when the visitor's time is over, even if nobody stops it.
+if [ -n "${SESSION_SECONDS:-}" ]; then
+  ( sleep "$SESSION_SECONDS"; echo "Demo time is over"; kill -TERM 1 ) &
+fi
+
 Xvfb "$DISPLAY" -screen 0 "$SCREEN" -nolisten tcp &
 for i in $(seq 1 50); do xdpyinfo -display "$DISPLAY" >/dev/null 2>&1 && break; sleep 0.1; done
 openbox &
