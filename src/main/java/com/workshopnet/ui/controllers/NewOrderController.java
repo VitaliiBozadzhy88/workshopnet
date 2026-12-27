@@ -80,7 +80,7 @@ public class NewOrderController {
         this.notifier = notifier;
         this.nav = nav;
         build();
-        live.onStations(this::refreshStations);
+        live.onStations(Ui.whenShown(view, this::refreshStations));
     }
 
     private static TextField field(String prompt) {

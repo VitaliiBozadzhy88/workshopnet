@@ -75,10 +75,15 @@ public final class Measurements {
         return new Rule(Pattern.compile(re, Pattern.CASE_INSENSITIVE), unit, min, max, expected);
     }
 
+    /** Measurement names repeat across thousands of results, so each name is matched against the rules once. */
+    private static final Map<String, java.util.Optional<Rule>> RULE_BY_NAME = new java.util.concurrent.ConcurrentHashMap<>();
+
     private static Rule rule(String name) {
         String n = name == null ? "" : name;
-        for (Rule r : RULES) if (r.name().matcher(n).find()) return r;
-        return null;
+        return RULE_BY_NAME.computeIfAbsent(n, k -> {
+            for (Rule r : RULES) if (r.name().matcher(k).find()) return java.util.Optional.of(r);
+            return java.util.Optional.empty();
+        }).orElse(null);
     }
 
     /** Appends one complete row. */

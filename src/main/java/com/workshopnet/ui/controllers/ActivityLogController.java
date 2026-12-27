@@ -66,8 +66,9 @@ public class ActivityLogController {
         export.setOnAction(e -> exportCsv());
         events.addHeaderNodes(follow, export);
         build();
-        live.onStations(this::renderMap);
-        live.onOrders(this::renderMap);
+        Runnable redraw = Ui.whenShown(view, this::renderMap);
+        live.onStations(redraw);
+        live.onOrders(redraw);
         live.service().addEventListener(e -> Platform.runLater(() -> { if (follow.isSelected()) refreshEvents(); }));
         live.service().addLiveListener(on -> Platform.runLater(this::refreshEvents));
         renderMap();

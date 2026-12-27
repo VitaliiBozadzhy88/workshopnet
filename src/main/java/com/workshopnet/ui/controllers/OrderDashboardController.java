@@ -66,8 +66,8 @@ public class OrderDashboardController {
         table.searchField().setPromptText("Search by order #, VIN, plate, owner...");
 
         buildView();
-        live.onOrders(this::refresh);
-        live.onStations(() -> live.order(selected).ifPresent(this::showDetail));
+        live.onOrders(Ui.whenShown(view, this::refresh));
+        live.onStations(Ui.whenShown(view, () -> live.order(selected).ifPresent(this::showDetail)));
         refresh();
     }
 

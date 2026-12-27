@@ -19,6 +19,25 @@ import java.util.Locale;
 /** Small shared UI helpers: status colours, dots, badges, labels, formatting. */
 public final class Ui {
 
+    /**
+     * Wraps a view's redraw for data listeners: runs it at once while the view is on screen, otherwise only marks the view
+     * as stale and redraws it once, the next time it is shown. Hidden pages then cost nothing when NETMAN events arrive.
+     */
+    public static Runnable whenShown(javafx.scene.Node view, Runnable redraw) {
+        boolean[] stale = {false};
+        view.sceneProperty().addListener((o, a, scene) -> {
+            if (scene != null && stale[0]) {
+                stale[0] = false;
+                redraw.run();
+            }
+        });
+        return () -> {
+            if (view.getScene() != null) redraw.run();
+            else stale[0] = true;
+        };
+    }
+
+
     private Ui() { }
 
     public static String statusColor(String status) {

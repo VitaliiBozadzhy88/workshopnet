@@ -97,6 +97,7 @@ public class LiveData {
 
     private void setOrders(List<Order> list) {
         orders = new ArrayList<>(list);
+        queues.clear();
         index();
         orderListeners.forEach(Runnable::run);
     }
@@ -111,9 +112,20 @@ public class LiveData {
         })).exceptionally(ex -> null);
     }
 
+    private volatile boolean resultsLoaded;
+
+    /**
+     * Loads results when the page opens, unless the NETMAN event stream already keeps them current
+     * (every RESULT event reloads them), so opening Reports does not move the whole result list each time.
+     */
+    public void ensureResults() {
+        if (!resultsLoaded || !service.isLive() || !service.getFlag("event_stream", true)) refreshResults();
+    }
+
     public void refreshResults() {
         if (!service.isConnected()) return;
         track(service.fetchResults()).thenAccept(list -> Platform.runLater(() -> {
+            resultsLoaded = true;
             results = new ArrayList<>(list);
             resultListeners.forEach(Runnable::run);
         })).exceptionally(ex -> null);
@@ -152,6 +164,13 @@ public class LiveData {
 
     /** Orders whose position of this DId family waits for this station (New, sent to all or to it). */
     public List<Order> queueFor(EquipmentEntry e) {
+        return queues.computeIfAbsent(e.family() + "|" + e.dLoc().toUpperCase(), k -> scanQueue(e));
+    }
+
+    /** Waiting orders per station, computed once per order update (every equipment card asks for it). */
+    private final Map<String, List<Order>> queues = new HashMap<>();
+
+    private List<Order> scanQueue(EquipmentEntry e) {
         List<Order> out = new ArrayList<>();
         for (Order o : orders) {
             for (OrderPosition p : o.getPositions()) {
@@ -161,6 +180,6 @@ public class LiveData {
                 if (a == null || a.isBlank() || a.equalsIgnoreCase(e.dLoc())) { out.add(o); break; }
             }
         }
-        return out;
+        return List.copyOf(out);
     }
 }

@@ -14,7 +14,9 @@ import javafx.scene.layout.*;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 
 /**
@@ -39,8 +41,9 @@ public class EquipmentController {
         this.notifier = notifier;
         this.nav = nav;
         build();
-        live.onStations(this::render);
-        live.onOrders(this::render);
+        Runnable redraw = Ui.whenShown(view, this::render);
+        live.onStations(redraw);
+        live.onOrders(redraw);
         render();
     }
 
@@ -219,30 +222,54 @@ public class EquipmentController {
 
     private record Stats(int today, int total, int results, int notOk, long avgMin, String last) {}
 
-    /** Jobs, results and average duration of one station from orders and NETMAN results. */
+    private static final Stats NO_STATS = new Stats(0, 0, 0, 0, -1, null);
+    private List<Order> statsOrders;
+    private List<TestResult> statsResults;
+    private String statsDay;
+    private Map<String, Stats> statsByDLoc = Map.of();
+
+    /** Jobs, results and average duration of one station from orders and NETMAN results (all stations in one pass per data change). */
     private Stats stats(EquipmentEntry e) {
         String today = java.time.LocalDate.now().toString();
-        int t = 0, total = 0;
-        long sum = 0, n = 0;
-        for (Order o : live.orders()) {
+        if (statsOrders != live.orders() || statsResults != live.results() || !today.equals(statsDay)) {
+            statsOrders = live.orders();
+            statsResults = live.results();
+            statsDay = today;
+            statsByDLoc = buildStats(statsOrders, statsResults, today);
+        }
+        return statsByDLoc.getOrDefault(e.dLoc(), NO_STATS);
+    }
+
+    private static Map<String, Stats> buildStats(List<Order> orders, List<TestResult> results, String today) {
+        final class Acc { int today, total, results, notOk; long sum, n; TestResult last; }
+        Map<String, Acc> acc = new HashMap<>();
+        for (Order o : orders) {
             for (OrderPosition p : o.getPositions()) {
-                if (!e.dLoc().equals(p.getStartedBy())) continue;
-                total++;
-                if (Ui.nz(p.getStartedAt()).startsWith(today)) t++;
+                if (p.getStartedBy() == null) continue;
+                Acc x = acc.computeIfAbsent(p.getStartedBy(), k -> new Acc());
+                x.total++;
+                if (Ui.nz(p.getStartedAt()).startsWith(today)) x.today++;
                 if (p.getStartedAt() != null && p.getFinishedAt() != null) {
                     try {
                         var a = java.time.LocalDateTime.parse(p.getStartedAt().substring(0, 19).replace(' ', 'T'));
                         var b = java.time.LocalDateTime.parse(p.getFinishedAt().substring(0, 19).replace(' ', 'T'));
-                        sum += java.time.Duration.between(a, b).toMinutes();
-                        n++;
+                        x.sum += java.time.Duration.between(a, b).toMinutes();
+                        x.n++;
                     } catch (Exception ignored) { }
                 }
             }
         }
-        List<TestResult> rs = live.results().stream().filter(r -> e.dLoc().equals(r.dLoc())).toList();
-        TestResult last = rs.stream().max(java.util.Comparator.comparing((TestResult r) -> Ui.nz(r.time()))).orElse(null);
-        return new Stats(t, total, rs.size(), (int) rs.stream().filter(r -> !r.ok()).count(), n == 0 ? -1 : sum / n,
-                last == null ? null : (last.ok() ? "OK" : "Not OK") + " · " + last.orderNo() + " · " + Ui.nz(last.time()));
+        for (TestResult r : results) {
+            if (r.dLoc() == null) continue;
+            Acc x = acc.computeIfAbsent(r.dLoc(), k -> new Acc());
+            x.results++;
+            if (!r.ok()) x.notOk++;
+            if (x.last == null || Ui.nz(r.time()).compareTo(Ui.nz(x.last.time())) > 0) x.last = r;
+        }
+        Map<String, Stats> out = new HashMap<>();
+        acc.forEach((dLoc, x) -> out.put(dLoc, new Stats(x.today, x.total, x.results, x.notOk, x.n == 0 ? -1 : x.sum / x.n,
+                x.last == null ? null : (x.last.ok() ? "OK" : "Not OK") + " · " + x.last.orderNo() + " · " + Ui.nz(x.last.time()))));
+        return out;
     }
 
     private static String calState(String date) {
