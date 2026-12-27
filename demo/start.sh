@@ -1,6 +1,7 @@
 #!/bin/bash
 # Starts the virtual display, the window manager, VNC and noVNC, then the Manager and an optional station.
 set -euo pipefail
+trap "exit 0" TERM INT
 export HOME=/work
 
 # Backstop: the container ends itself when the visitor's time is over, even if nobody stops it.
