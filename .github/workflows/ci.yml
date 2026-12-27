@@ -26,7 +26,7 @@ jobs:
         run: docker build -f demo/Dockerfile -t workshopnet-demo:ci .
       - name: Smoke test - Manager and a station on the virtual display
         run: |
-          docker run -d --name demo -e STATION=com.workshopnet.aligner.BoschAlignerApp -p 6080:6080 workshopnet-demo:ci
+          docker run -d --name demo -e VNC_PASSWORD=ci12345x -e SESSION_SECONDS=600 -e STATION=com.workshopnet.aligner.BoschAlignerApp -p 6080:6080 workshopnet-demo:ci
           for i in $(seq 1 90); do curl -sf http://localhost:6080/vnc.html >/dev/null && break; sleep 2; done
           curl -sf http://localhost:6080/vnc.html >/dev/null
           sleep 45
