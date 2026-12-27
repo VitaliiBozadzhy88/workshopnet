@@ -19,6 +19,7 @@ public class Sa640App extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Beissbarth SA 640");
         core = new SuspensionCore(model, SuspensionCore.Method.EUSAMA, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

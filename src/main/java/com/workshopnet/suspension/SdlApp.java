@@ -19,6 +19,7 @@ public class SdlApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Bosch SDL 430");
         core = new SuspensionCore(model, SuspensionCore.Method.EUSAMA, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

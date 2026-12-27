@@ -19,6 +19,7 @@ public class AscApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Waeco ASC 5500 G RPA");
         core = new AcCore(model, "waeco", "R1234yf", a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

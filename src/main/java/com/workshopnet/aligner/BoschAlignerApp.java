@@ -20,6 +20,7 @@ public class BoschAlignerApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
         Map<String, String> a = getParameters().getNamed();
         station = new BoschStation(a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

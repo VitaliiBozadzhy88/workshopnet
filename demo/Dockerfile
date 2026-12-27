@@ -23,6 +23,7 @@ COPY demo/start.sh /app/start.sh
 RUN chmod +x /app/start.sh && mkdir -p /work && chown demo:demo /work
 USER demo
 WORKDIR /work
-ENV DISPLAY=:1 SCREEN=1600x900x24 STATION= VNC_PASSWORD= JAVA_OPTS="-Dprism.order=sw -Dprism.lcdtext=false -Xmx768m"
+ENV DISPLAY=:1 SCREEN=1600x900x24 STATION= VNC_PASSWORD= WORKSHOPNET_DEMO=1 \
+    JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false -Xmx768m"
 EXPOSE 6080
 ENTRYPOINT ["/app/start.sh"]

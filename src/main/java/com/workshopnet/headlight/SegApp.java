@@ -19,6 +19,7 @@ public class SegApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Hella Gutmann SEG V");
         core = new HeadlightCore(model, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

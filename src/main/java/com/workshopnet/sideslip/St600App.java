@@ -19,6 +19,7 @@ public class St600App extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Beissbarth ST 600");
         core = new SideSlipCore(model, 0.80, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

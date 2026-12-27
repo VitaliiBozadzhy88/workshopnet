@@ -20,6 +20,7 @@ public class BeissbarthAlignerApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
         Map<String, String> a = getParameters().getNamed();
         station = new BeissbarthStation(a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

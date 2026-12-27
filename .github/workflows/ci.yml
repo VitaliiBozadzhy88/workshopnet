@@ -34,7 +34,7 @@ jobs:
           docker exec demo bash -c 'import -window root /work/screen.png'
           docker cp demo:/work/screen.png screen.png
           docker exec demo bash -c 'tail -n 60 /work/manager.log; echo ---; tail -n 60 /work/station.log || true' | tee logs.txt
-          grep -qi "workshopnet\|manager" windows.txt
+          grep -q "\[DEMO\] WorkshopNet Manager" windows.txt && grep -q "\[DEMO\] Bosch FWA" windows.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

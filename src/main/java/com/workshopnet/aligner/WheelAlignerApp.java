@@ -25,6 +25,7 @@ public class WheelAlignerApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
 
         controller = new AlignerController("localhost", 8181, getParameters().getNamed().getOrDefault("dloc", "ALIGN01"));

@@ -19,6 +19,7 @@ public class MsdApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "MAHA MSD 3000");
         core = new SuspensionCore(model, SuspensionCore.Method.LEHR, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

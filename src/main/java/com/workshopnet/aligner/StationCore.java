@@ -256,6 +256,7 @@ public class StationCore {
 
     /** Prints a snapshot of the node; reports what happened through the notifier. */
     public void print(Node node, Window owner) {
+        if (com.workshopnet.Demo.blocked("Printing")) return;
         Printer printer = Printer.getDefaultPrinter();
         if (printer == null) {
             notifier.accept("No printer installed — the report is saved as HTML in ~/WorkshopNetAligner/reports.");

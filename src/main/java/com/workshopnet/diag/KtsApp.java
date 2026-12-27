@@ -19,6 +19,7 @@ public class KtsApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Bosch KTS 590");
         core = new DiagCore(model, "bosch", a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

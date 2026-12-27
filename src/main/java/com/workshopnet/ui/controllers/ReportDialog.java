@@ -53,6 +53,7 @@ public final class ReportDialog {
             Button print = new Button("Print");
             print.getStyleClass().add("accent");
             print.setOnAction(e -> {
+                if (com.workshopnet.Demo.blocked("Printing")) return;
                 PrinterJob job = PrinterJob.createPrinterJob();
                 if (job != null && job.showPrintDialog(m.stage())) {
                     web.getEngine().print(job);
@@ -62,6 +63,7 @@ public final class ReportDialog {
             });
             Button save = new Button("Save HTML");
             save.setOnAction(e -> {
+                if (com.workshopnet.Demo.blocked("Saving reports")) return;
                 FileChooser fc = new FileChooser();
                 fc.setInitialFileName("Report_" + r.orderNo() + "_" + r.position() + "_" + r.id() + ".html");
                 var f = fc.showSaveDialog(m.stage());

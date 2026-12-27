@@ -19,6 +19,7 @@ public class BeissbarthDiagApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Beissbarth ICperform Diagnosis");
         core = new DiagCore(model, "beissbarth", a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

@@ -16,12 +16,12 @@ fi
 websockify --web /usr/share/novnc 6080 localhost:5900 >/work/websockify.log 2>&1 &
 
 MP=/app/classes:/app/lib
-java $JAVA_OPTS -p "$MP" -m com.workshopnet/com.workshopnet.App >/work/manager.log 2>&1 &
+java -p "$MP" -m com.workshopnet/com.workshopnet.App >/work/manager.log 2>&1 &
 MANAGER=$!
 
 if [ -n "${STATION:-}" ]; then
   for i in $(seq 1 60); do (exec 3<>/dev/tcp/127.0.0.1/8181) 2>/dev/null && break; sleep 1; done
-  java $JAVA_OPTS -p "$MP" -m "com.workshopnet/$STATION" >/work/station.log 2>&1 &
+  java -p "$MP" -m "com.workshopnet/$STATION" >/work/station.log 2>&1 &
 fi
 
 wait "$MANAGER"

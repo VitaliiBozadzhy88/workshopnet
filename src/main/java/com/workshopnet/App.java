@@ -19,6 +19,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        com.workshopnet.Demo.install();
         Application.setUserAgentStylesheet(new NordDark().getUserAgentStylesheet());
 
         // Start embedded Network Manager (NETMAN) on port 8181
