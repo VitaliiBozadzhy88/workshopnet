@@ -87,16 +87,51 @@ public class EquipmentController {
         String f = filter.getSelectedToggle() == null ? "All" : (String) filter.getSelectedToggle().getUserData();
         String q = search.getText() == null ? "" : search.getText().toLowerCase(Locale.ROOT);
         long free = 0, busy = 0, off = 0;
-        cards.getChildren().clear();
+        List<Node> shown = new java.util.ArrayList<>();
+        java.util.Set<String> present = new java.util.HashSet<>();
         for (EquipmentEntry e : all) {
+            present.add(e.dLoc());
             String st = live.stationStatus(e.dLoc());
             switch (st) { case "Free" -> free++; case "Busy" -> busy++; default -> off++; }
             if (!"All".equals(f) && !f.equals(st)) continue;
             String hay = (e.dLoc() + " " + e.model() + " " + e.ip() + " " + e.bay() + " " + e.name()).toLowerCase(Locale.ROOT);
             if (!q.isBlank() && !hay.contains(q)) continue;
-            cards.getChildren().add(card(e, st));
+            shown.add(cardFor(e, st));
         }
+        cardCache.keySet().retainAll(present);
+        // same cards in the same order: leave the scene graph alone (no CSS or layout pass for the page)
+        if (!sameNodes(cards.getChildren(), shown)) cards.getChildren().setAll(shown);
         stats.setText("Online: " + (free + busy) + " of " + all.size() + " | Busy: " + busy + " | Free: " + free + " | Offline: " + off);
+    }
+
+    /** A built card, kept while what it shows stays the same; only its heartbeat clock is updated in place. */
+    private record CardRef(String signature, Node node, Label heartbeat) {}
+    private final Map<String, CardRef> cardCache = new HashMap<>();
+    private Label builtHeartbeat;
+
+    private Node cardFor(EquipmentEntry e, String st) {
+        StationInfo si = live.station(e.dLoc());
+        String hb = si != null && si.lastSeenMs() > 0 ? CLOCK.format(Instant.ofEpochMilli(si.lastSeenMs())) : "—";
+        boolean online = si != null && si.online();
+        String plate = si != null && si.busy() ? live.order(si.busyOrderNo()).map(Order::getLicensePlate).orElse("") : "";
+        String sig = e + "|" + st + "|" + live.queueFor(e).size() + "|" + stats(e) + "|" + calState(Ui.nz(e.calibrationDue())) + "|"
+                + (si == null ? "-" : si.online() + "," + si.busyOrderNo() + "," + si.busyPosition() + "," + si.busyDId() + "," + si.busySince() + "," + si.dId() + "," + si.info())
+                + "|" + plate + "|" + (online ? "" : hb);
+        CardRef ref = cardCache.get(e.dLoc());
+        if (ref != null && ref.signature().equals(sig)) {
+            if (ref.heartbeat() != null && !hb.equals(ref.heartbeat().getText())) ref.heartbeat().setText(hb);
+            return ref.node();
+        }
+        builtHeartbeat = null;
+        Node n = card(e, st);
+        cardCache.put(e.dLoc(), new CardRef(sig, n, builtHeartbeat));
+        return n;
+    }
+
+    private static boolean sameNodes(List<Node> current, List<Node> next) {
+        if (current.size() != next.size()) return false;
+        for (int i = 0; i < next.size(); i++) if (current.get(i) != next.get(i)) return false;
+        return true;
     }
 
     private Node card(EquipmentEntry e, String st) {
@@ -131,6 +166,7 @@ public class EquipmentController {
             v.setWrapText(true);
             if (rows[i][0].equals("Calibration") && calState.contains("overdue")) v.getStyleClass().add("warn-text");
             if (rows[i][0].equals("Calibration") && calState.contains("due in")) v.setStyle("-fx-text-fill: #EBCB8B;");
+            if (rows[i][0].equals("Heartbeat")) builtHeartbeat = v;
             g.add(v, 1, i);
         }
 
