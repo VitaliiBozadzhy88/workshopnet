@@ -2,26 +2,19 @@ package com.workshopnet;
 
 import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
 /**
  * Online demo mode, switched on with {@code -Dworkshopnet.demo=true} or {@code WORKSHOPNET_DEMO=1}.
- * Every window carries a DEMO mark, and printing, saving and exporting are replaced by a notice
+ * Every window title starts with [DEMO], and printing, saving and exporting are replaced by a notice
  * that points to the full version.
  */
 public final class Demo {
 
     public static final String FULL_VERSION_URL = "bozadzhyengineering.com/contact/?product=AUTOMOTIVE";
-    private static final String MARK = "demo-mark";
     private static boolean installed;
 
     private Demo() {}
@@ -30,7 +23,7 @@ public final class Demo {
         return Boolean.getBoolean("workshopnet.demo") || "1".equals(System.getenv("WORKSHOPNET_DEMO"));
     }
 
-    /** Marks every window shown from now on. Call once from Application.start; no-op outside demo mode. */
+    /** Puts [DEMO] in the title of every window shown from now on. Call once from Application.start; no-op outside demo mode. */
     public static void install() {
         if (!enabled() || installed) return;
         installed = true;
@@ -49,25 +42,6 @@ public final class Demo {
                 if (b != null && !b.startsWith("[DEMO]")) s.setTitle("[DEMO] " + b);
             });
         }
-        Scene scene = w.getScene();
-        if (scene != null) mark(scene);
-        w.sceneProperty().addListener((o, a, b) -> { if (b != null) mark(b); });
-    }
-
-    private static void mark(Scene scene) {
-        Parent root = scene.getRoot();
-        if (root == null || MARK.equals(root.getId())) return;
-        if (root.getScene() != null && root.getScene().getWindow() instanceof Stage st && st.getOwner() != null) return;
-        Label tag = new Label("DEMO · sample data · full version: " + FULL_VERSION_URL);
-        tag.setMouseTransparent(true);
-        tag.setStyle("-fx-background-color: rgba(245,158,11,0.88); -fx-text-fill: #111; -fx-font-weight: bold;"
-                + "-fx-font-size: 11px; -fx-padding: 3 10 3 10; -fx-background-radius: 0 0 6 6;");
-        StackPane wrap = new StackPane();
-        wrap.setId(MARK);
-        scene.setRoot(wrap);
-        wrap.getChildren().addAll(root, tag);
-        StackPane.setAlignment(tag, Pos.TOP_CENTER);
-        StackPane.setMargin(tag, Insets.EMPTY);
     }
 
     /**
