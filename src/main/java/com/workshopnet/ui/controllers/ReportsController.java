@@ -99,6 +99,7 @@ public class ReportsController {
     }
 
     private void exportCsv() {
+        if (com.workshopnet.Demo.blocked("Exporting results")) return;
         FileChooser fc = new FileChooser();
         fc.setTitle("Export results");
         fc.setInitialFileName("workshopnet-results.csv");

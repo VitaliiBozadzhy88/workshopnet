@@ -19,6 +19,7 @@ public class LpsApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "MAHA LPS 3000");
         core = new DynoCore(model, false, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

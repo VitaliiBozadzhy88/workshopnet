@@ -19,6 +19,7 @@ public class G50App extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Beissbarth G.50 P");
         core = new BalancerCore(model, BalancerCore.Mode.ONE_PLANE, true, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

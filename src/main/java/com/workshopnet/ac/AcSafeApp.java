@@ -19,6 +19,7 @@ public class AcSafeApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Beissbarth ACSafe 10");
         core = new AcCore(model, "beissbarth", "R1234yf", a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

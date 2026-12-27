@@ -5,7 +5,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 jobs:
   build:
@@ -26,7 +26,7 @@ jobs:
         run: docker build -f demo/Dockerfile -t workshopnet-demo:ci .
       - name: Smoke test - Manager and a station on the virtual display
         run: |
-          docker run -d --name demo -e STATION=com.workshopnet.aligner.BoschAlignerApp -p 6080:6080 workshopnet-demo:ci
+          docker run -d --name demo -e VNC_PASSWORD=ci12345x -e SESSION_SECONDS=600 -e STATION=com.workshopnet.aligner.BoschAlignerApp -p 6080:6080 workshopnet-demo:ci
           for i in $(seq 1 90); do curl -sf http://localhost:6080/vnc.html >/dev/null && break; sleep 2; done
           curl -sf http://localhost:6080/vnc.html >/dev/null
           sleep 45
@@ -34,7 +34,7 @@ jobs:
           docker exec demo bash -c 'import -window root /work/screen.png'
           docker cp demo:/work/screen.png screen.png
           docker exec demo bash -c 'tail -n 60 /work/manager.log; echo ---; tail -n 60 /work/station.log || true' | tee logs.txt
-          grep -qi "workshopnet\|manager" windows.txt
+          grep -q "\[DEMO\] WorkshopNet Manager" windows.txt && grep -q "\[DEMO\] Bosch FWA" windows.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,11 +43,18 @@ jobs:
             screen.png
             windows.txt
             logs.txt
-      - name: Publish the image
+      - name: AWS credentials (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::337909772429:role/workshopnet-demo-push
+          aws-region: eu-north-1
+      - name: Publish the image to ECR (main only)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          IMG=ghcr.io/vitaliibozadzhy88/workshopnet-demo
+          REG=337909772429.dkr.ecr.eu-north-1.amazonaws.com
+          aws ecr get-login-password | docker login --username AWS --password-stdin $REG
+          IMG=$REG/workshopnet-demo
           docker tag workshopnet-demo:ci $IMG:${{ github.sha }}
           docker tag workshopnet-demo:ci $IMG:latest
           docker push $IMG:${{ github.sha }}

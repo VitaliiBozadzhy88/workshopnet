@@ -19,6 +19,7 @@ public class SmartWeightApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Hunter SmartWeight Elite");
         core = new BalancerCore(model, BalancerCore.Mode.SMART, true, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

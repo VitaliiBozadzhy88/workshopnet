@@ -19,6 +19,7 @@ public class Sdl410App extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Bosch SDL 410");
         core = new SideSlipCore(model, 1.00, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

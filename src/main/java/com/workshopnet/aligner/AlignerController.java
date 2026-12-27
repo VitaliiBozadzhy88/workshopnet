@@ -1056,6 +1056,7 @@ public class AlignerController {
     }
 
     private void printNode(Node node) {
+        if (com.workshopnet.Demo.blocked("Printing")) return;
         Printer printer = selectedPrinter != null ? selectedPrinter : Printer.getDefaultPrinter();
         if (printer == null) {
             toast("No printer installed — use \"Save HTML\" in the report window.");

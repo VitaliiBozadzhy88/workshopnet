@@ -533,6 +533,7 @@ public class UTrackView {
         Button export = new Button("Export CSV");
         export.getStyleClass().add("ut-ghost");
         export.setOnAction(e -> {
+            if (com.workshopnet.Demo.blocked("Exporting transactions")) return;
             FileChooser fc = new FileChooser();
             fc.setInitialFileName("NEXU_transactions_" + core.sync.dLoc() + ".csv");
             var f = fc.showSaveDialog(root.getScene().getWindow());

@@ -19,6 +19,7 @@ public class MegaMacsApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Hella Gutmann mega macs X");
         core = new DiagCore(model, "hella", a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

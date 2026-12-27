@@ -19,6 +19,7 @@ public class GeodynaApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        com.workshopnet.Demo.install();
         Map<String, String> a = getParameters().getNamed();
         String model = a.getOrDefault("model", "Hofmann geodyna 7600");
         core = new BalancerCore(model, BalancerCore.Mode.DYNAMIC, false, a.getOrDefault("host", "localhost"), Integer.parseInt(a.getOrDefault("port", "8181")),

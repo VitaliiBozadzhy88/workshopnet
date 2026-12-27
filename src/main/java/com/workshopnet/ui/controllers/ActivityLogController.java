@@ -286,6 +286,7 @@ public class ActivityLogController {
     }
 
     private void exportCsv() {
+        if (com.workshopnet.Demo.blocked("Exporting the event log")) return;
         javafx.stage.FileChooser fc = new javafx.stage.FileChooser();
         fc.setInitialFileName("workshopnet-events.csv");
         var f = fc.showSaveDialog(view.getScene() == null ? null : view.getScene().getWindow());
