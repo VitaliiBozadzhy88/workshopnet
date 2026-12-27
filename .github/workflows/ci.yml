@@ -1,0 +1,54 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "25", cache: maven }
+      - name: Compile
+        run: mvn -B -q -DskipTests package
+
+  demo-image:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the demo image
+        run: docker build -f demo/Dockerfile -t workshopnet-demo:ci .
+      - name: Smoke test - Manager and a station on the virtual display
+        run: |
+          docker run -d --name demo -e STATION=com.workshopnet.aligner.BoschAlignerApp -p 6080:6080 workshopnet-demo:ci
+          for i in $(seq 1 90); do curl -sf http://localhost:6080/vnc.html >/dev/null && break; sleep 2; done
+          curl -sf http://localhost:6080/vnc.html >/dev/null
+          sleep 45
+          docker exec demo bash -c 'xwininfo -root -tree | grep -E "\"[^\"]+\"" | head -40' | tee windows.txt
+          docker exec demo bash -c 'import -window root /work/screen.png'
+          docker cp demo:/work/screen.png screen.png
+          docker exec demo bash -c 'tail -n 60 /work/manager.log; echo ---; tail -n 60 /work/station.log || true' | tee logs.txt
+          grep -qi "workshopnet\|manager" windows.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-smoke
+          path: |
+            screen.png
+            windows.txt
+            logs.txt
+      - name: Publish the image
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          IMG=ghcr.io/vitaliibozadzhy88/workshopnet-demo
+          docker tag workshopnet-demo:ci $IMG:${{ github.sha }}
+          docker tag workshopnet-demo:ci $IMG:latest
+          docker push $IMG:${{ github.sha }}
+          docker push $IMG:latest
