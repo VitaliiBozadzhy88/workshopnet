@@ -30,8 +30,8 @@ jobs:
         with: { distribution: temurin, java-version: "25" }
       - name: Profile the UI thread (4 vCPU and 1 vCPU)
         run: |
-          WARMUP=0 CPUS=4 demo/bench/profile.sh
           WARMUP=1 CPUS=4 demo/bench/profile.sh
+          WARMUP=1 CPUS=2 demo/bench/profile.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: bench, path: "screen-*.png" }
