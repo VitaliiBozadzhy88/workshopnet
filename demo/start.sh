@@ -45,6 +45,16 @@ fi
 manager
 xdotool mousemove 800 450 || true
 
+# The JIT keeps compiling for a while after the walk: wait until the Manager is quiet (< 20 % of a core over a second),
+# at most 25 s, so the visitor's first clicks do not compete with compilation.
+cpu_ticks() { awk '{print $14+$15}' "/proc/$MANAGER/stat" 2>/dev/null || echo 0; }
+if [ "${WARMUP:-1}" = 1 ]; then
+  for i in $(seq 1 25); do
+    a=$(cpu_ticks); sleep 1; b=$(cpu_ticks)
+    [ $((b - a)) -lt 20 ] && break
+  done
+fi
+
 websockify --web /usr/share/novnc 6080 localhost:5900 >/work/websockify.log 2>&1 &
 touch /work/ready
 
