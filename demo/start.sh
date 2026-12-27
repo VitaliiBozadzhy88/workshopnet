@@ -22,15 +22,30 @@ Xvnc "$DISPLAY" -geometry "$GEOMETRY" -depth 24 -rfbport 5900 -localhost=1 -Alwa
 for i in $(seq 1 50); do xdpyinfo -display "$DISPLAY" >/dev/null 2>&1 && break; sleep 0.1; done
 openbox &
 
-websockify --web /usr/share/novnc 6080 localhost:5900 >/work/websockify.log 2>&1 &
 
 MP=/app/classes:/app/lib
 java -p "$MP" -m com.workshopnet/com.workshopnet.App >/work/manager.log 2>&1 &
 MANAGER=$!
 
+for i in $(seq 1 120); do (exec 3<>/dev/tcp/127.0.0.1/8181) 2>/dev/null && break; sleep 1; done
 if [ -n "${STATION:-}" ]; then
-  for i in $(seq 1 60); do (exec 3<>/dev/tcp/127.0.0.1/8181) 2>/dev/null && break; sleep 1; done
   java -p "$MP" -m "com.workshopnet/$STATION" >/work/station.log 2>&1 &
 fi
+
+# Warm-up before the visitor sees the screen: walk every Manager page twice, so the JIT and the CSS caches are warm
+# (measured: the first walk costs about three times the CPU of a warm one). The visitor connects only after this.
+for i in $(seq 1 60); do xdotool search --name "WorkshopNet Manager" >/dev/null 2>&1 && break; sleep 1; done
+sleep 3
+manager() { xdotool search --name "WorkshopNet Manager" windowactivate --sync >/dev/null 2>&1 || true; }
+if [ "${WARMUP:-1}" = 1 ]; then
+  for r in 1 2; do
+    for p in "134 188" "134 229" "134 270" "134 311" "134 386" "134 427" "134 147"; do manager; xdotool mousemove $p click 1 || true; sleep 0.8; done
+  done
+fi
+manager
+xdotool mousemove 800 450 || true
+
+websockify --web /usr/share/novnc 6080 localhost:5900 >/work/websockify.log 2>&1 &
+touch /work/ready
 
 wait "$MANAGER"

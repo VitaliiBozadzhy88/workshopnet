@@ -308,8 +308,8 @@ public class MainWindow implements Navigator {
             if (k.equals(key)) b.getStyleClass().add("nav-active");
         });
         switch (key) {
-            case "rep" -> live.refreshResults();
-            case "eq", "act" -> live.refreshStations();
+            case "rep" -> live.ensureResults();
+            case "eq", "act" -> live.ensureStations();
             default -> { }
         }
     }

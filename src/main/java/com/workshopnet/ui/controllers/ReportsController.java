@@ -67,8 +67,9 @@ public class ReportsController {
         HBox header = new HBox(15, Ui.title("Reports"), Ui.spacer(), stats);
         header.setAlignment(Pos.CENTER_LEFT);
         view.getChildren().addAll(header, table);
-        live.onResults(this::refresh);
-        live.onOrders(this::refresh);
+        Runnable redraw = Ui.whenShown(view, this::refresh);
+        live.onResults(redraw);
+        live.onOrders(redraw);
     }
 
     private Node equipmentCell(TestResult r) {

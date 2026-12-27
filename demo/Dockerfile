@@ -14,7 +14,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
       tigervnc-standalone-server tigervnc-tools openbox novnc websockify x11-utils xauth \
       libgtk-3-0t64 libgl1 libglib2.0-0t64 libxtst6 libxxf86vm1 libasound2t64 \
-      fonts-dejavu-core fonts-liberation imagemagick ca-certificates \
+      fonts-dejavu-core fonts-liberation imagemagick xdotool ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && useradd -m -u 10001 demo
 COPY --from=build /src/target/classes /app/classes
@@ -25,5 +25,7 @@ USER demo
 WORKDIR /work
 ENV DISPLAY=:1 SCREEN=1600x900x24 STATION= VNC_PASSWORD= WORKSHOPNET_DEMO=1 \
     JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false -Xmx768m"
+# ready = the apps are up and warmed (start.sh writes /work/ready); ECS reads the same check
+HEALTHCHECK --interval=5s --timeout=2s --start-period=180s --retries=3 CMD test -f /work/ready
 EXPOSE 6080
 ENTRYPOINT ["/app/start.sh"]
