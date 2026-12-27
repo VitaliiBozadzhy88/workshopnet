@@ -1,0 +1,30 @@
+name: demo-bench
+on:
+  workflow_dispatch:
+  push:
+    branches: ["bench/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the demo image
+        run: docker build -f demo/Dockerfile -t workshopnet-demo:bench .
+      - name: Run the variants
+        env:
+          LOG: "-Djavafx.pulseLogger=true -Djavafx.pulseLogger.threshold=0 -Xmx768m"
+        run: |
+          echo "| variant | first walk (cold) | next walks (warm) | idle CPU / memory |" > bench-results.md
+          echo "|---|---|---|---|" >> bench-results.md
+          demo/bench/run.sh sw-1600 -e WORKSHOPNET_DEMO=1 -e JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false $LOG"
+          demo/bench/run.sh es2-llvmpipe-1600 -e WORKSHOPNET_DEMO=1 -e GALLIUM_DRIVER=llvmpipe -e LP_NUM_THREADS=4 \
+            -e JDK_JAVA_OPTIONS="-Dprism.order=es2 -Dprism.forceGPU=true -Dprism.verbose=true $LOG"
+          demo/bench/run.sh sw-1440 -e WORKSHOPNET_DEMO=1 -e SCREEN=1440x810x24 -e JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false $LOG"
+          cat bench-results.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bench, path: "screen-*.png" }
