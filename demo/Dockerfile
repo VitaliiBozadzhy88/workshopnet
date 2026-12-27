@@ -13,7 +13,7 @@ FROM eclipse-temurin:25-jre-noble
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
       tigervnc-standalone-server tigervnc-tools openbox novnc websockify x11-utils xauth \
-      libgtk-3-0t64 libgl1 libglib2.0-0t64 libxtst6 libxxf86vm1 libasound2t64 \
+      libgtk-3-0t64 libgl1 libgl1-mesa-dri libglib2.0-0t64 libxtst6 libxxf86vm1 libasound2t64 \
       fonts-dejavu-core fonts-liberation imagemagick ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && useradd -m -u 10001 demo
