@@ -309,7 +309,7 @@ public class MainWindow implements Navigator {
         });
         switch (key) {
             case "rep" -> live.ensureResults();
-            case "eq", "act" -> live.refreshStations();
+            case "eq", "act" -> live.ensureStations();
             default -> { }
         }
     }
