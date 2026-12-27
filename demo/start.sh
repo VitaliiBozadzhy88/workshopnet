@@ -25,7 +25,7 @@ openbox &
 websockify --web /usr/share/novnc 6080 localhost:5900 >/work/websockify.log 2>&1 &
 
 MP=/app/classes:/app/lib
-java -p "$MP" -m com.workshopnet/com.workshopnet.App >/work/manager.log 2>&1 &
+java -XX:AOTCache=/app/workshopnet.aot -p "$MP" -m com.workshopnet/com.workshopnet.App >/work/manager.log 2>&1 &
 MANAGER=$!
 
 if [ -n "${STATION:-}" ]; then

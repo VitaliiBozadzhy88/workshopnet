@@ -102,9 +102,20 @@ public class LiveData {
         orderListeners.forEach(Runnable::run);
     }
 
+    private volatile long stationsAt;
+
+    /**
+     * Station list for a page that is being opened: events keep it current while the stream is live,
+     * so it is fetched again only when it is older than 10 seconds.
+     */
+    public void ensureStations() {
+        if (!service.isLive() || !service.getFlag("event_stream", true) || System.currentTimeMillis() - stationsAt > 10_000) refreshStations();
+    }
+
     public void refreshStations() {
         if (!service.isConnected()) return;
         track(service.fetchStations()).thenAccept(list -> Platform.runLater(() -> {
+            stationsAt = System.currentTimeMillis();
             Map<String, StationInfo> m = new HashMap<>();
             for (StationInfo s : list) m.put(s.dLoc().toUpperCase(), s);
             stations = m;
