@@ -1,0 +1,2 @@
+front_r: "2018 Ford Galaxy Titanium X TDCi 2.0 Front.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_Ford_Galaxy_Titanium_X_TDCi_2.0_Front.jpg
+rear_r: "2018 Ford Galaxy Titanium X TDCi 2.0 Rear.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_Ford_Galaxy_Titanium_X_TDCi_2.0_Rear.jpg

@@ -1,0 +1,2 @@
+front_l: "2018 Ford Focus ST-Line Front.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_Ford_Focus_ST-Line_Front.jpg
+rear_l: "2018 Ford Focus ST-Line Rear.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_Ford_Focus_ST-Line_Rear.jpg

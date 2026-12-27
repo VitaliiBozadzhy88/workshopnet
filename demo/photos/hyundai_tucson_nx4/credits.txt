@@ -1,0 +1,2 @@
+front_l: "Hyundai Tucson (NX4) 1X7A0424.jpg" by Alexander Migl, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4)_1X7A0424.jpg
+rear_l: "00 HYUNDAI NX4 2 (cropped).jpg" by Benespit, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:00_HYUNDAI_NX4_2_(cropped).jpg

@@ -1,0 +1,2 @@
+rear_r: "2023 Skoda Octavia SE Technology TSi e-Tec MHEV SA Estate 1.0 Rear.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2023_Skoda_Octavia_SE_Technology_TSi_e-Tec_MHEV_SA_Estate_1.0_Rear.jpg
+front_r: "2023 Skoda Octavia SE Technology TSi e-Tec MHEV SA Estate 1.0 Front.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2023_Skoda_Octavia_SE_Technology_TSi_e-Tec_MHEV_SA_Estate_1.0_Front.jpg

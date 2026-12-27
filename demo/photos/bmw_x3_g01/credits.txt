@@ -1,0 +1,2 @@
+rear_l: "2018 BMW X3 xDrive 20d M Sport (Rear).jpg" by Chanokchon, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_BMW_X3_xDrive_20d_M_Sport_(Rear).jpg
+front_r: "2018 BMW X3 xDrive30d M Sport Automatic 3.0 Front.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_BMW_X3_xDrive30d_M_Sport_Automatic_3.0_Front.jpg

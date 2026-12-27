@@ -1,0 +1,2 @@
+front_l: "Ford Galaxy (II, Facelift) – Frontansicht, 3. März 2013, Ratingen.jpg" by M 93, CC BY-SA 3.0 de, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Ford_Galaxy_(II,_Facelift)_%E2%80%93_Frontansicht,_3._M%C3%A4rz_2013,_Ratingen.jpg
+rear_l: "Ford Galaxy (II, Facelift) – Heckansicht, 3. März 2013, Ratingen.jpg" by M 93, CC BY-SA 3.0 de, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Ford_Galaxy_(II,_Facelift)_%E2%80%93_Heckansicht,_3._M%C3%A4rz_2013,_Ratingen.jpg

@@ -20,7 +20,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=build /src/target/classes /app/classes
 COPY --from=build /src/target/lib /app/lib
 COPY demo/start.sh /app/start.sh
-RUN chmod +x /app/start.sh && mkdir -p /work && chown demo:demo /work
+# vehicle photos with their credits (CarPanel reads ./photos from the working directory)
+COPY demo/photos /work/photos
+RUN chmod +x /app/start.sh && chown -R demo:demo /work
 USER demo
 WORKDIR /work
 ENV DISPLAY=:1 SCREEN=1600x900x24 STATION= VNC_PASSWORD= WORKSHOPNET_DEMO=1 \

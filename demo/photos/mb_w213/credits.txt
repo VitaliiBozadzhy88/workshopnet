@@ -1,0 +1,2 @@
+front_l: "2017 Mercedes-Benz E 200 (W 213) sedan (2017-11-28) 01.jpg" by EurovisionNim, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2017_Mercedes-Benz_E_200_(W_213)_sedan_(2017-11-28)_01.jpg
+rear_l: "2017 Mercedes-Benz E 200 (W 213) sedan (2017-11-28) 02.jpg" by EurovisionNim, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2017_Mercedes-Benz_E_200_(W_213)_sedan_(2017-11-28)_02.jpg
