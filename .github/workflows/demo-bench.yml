@@ -15,6 +15,7 @@ jobs:
       - name: Build the demo image
         run: docker build -f demo/Dockerfile -t workshopnet-demo:bench .
       - name: Run the variants
+        if: false
         env:
           LOG: "-Djavafx.pulseLogger=true -Djavafx.pulseLogger.threshold=0 -Xmx768m"
         run: |
@@ -29,8 +30,11 @@ jobs:
         with: { distribution: temurin, java-version: "25" }
       - name: Profile the UI thread (4 vCPU and 1 vCPU)
         run: |
-          CPUS=4 demo/bench/profile.sh
-          for t in GtkNativeMainLoopThread ForkJoinPool pool-2; do echo "### $t (walk only)"; java demo/bench/Summarize.java rec.jfr $t walk.window; done
+          docker run --rm --entrypoint bash workshopnet-demo:bench -c 'ls -la /app/*.aot'
+          for aot in off on; do
+            AOT=$aot CPUS=4 demo/bench/profile.sh
+            for w in 1 2; do echo "### AOT $aot, walk $w"; java demo/bench/Summarize.java rec.jfr GtkNativeMainLoopThread walk$w.window | head -9; done
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: bench, path: "screen-*.png" }
