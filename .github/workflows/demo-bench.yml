@@ -25,6 +25,11 @@ jobs:
             -e JDK_JAVA_OPTIONS="-Dprism.order=es2 -Dprism.forceGPU=true -Dprism.verbose=true $LOG"
           demo/bench/run.sh sw-1440 -e WORKSHOPNET_DEMO=1 -e SCREEN=1440x810x24 -e JDK_JAVA_OPTIONS="-Dprism.order=sw -Dprism.lcdtext=false $LOG"
           cat bench-results.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "25" }
+      - name: Profile the UI thread (4 vCPU and 1 vCPU)
+        run: |
+          for c in 4 1; do CPUS=$c demo/bench/profile.sh; echo "### $c vCPU"; java demo/bench/Summarize.java rec.jfr; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: bench, path: "screen-*.png" }
