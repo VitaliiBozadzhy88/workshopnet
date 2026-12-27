@@ -1,0 +1,2 @@
+front_r: "BMW 3-Series (G21, front).jpg" by Jason Lawrence, CC BY 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:BMW_3-Series_(G21,_front).jpg
+rear_r: "BMW 3-Series (G21, rear).jpg" by Jason Lawrence, CC BY 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:BMW_3-Series_(G21,_rear).jpg

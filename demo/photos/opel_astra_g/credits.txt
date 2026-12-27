@@ -1,0 +1,2 @@
+front_l: "Opel Astra 1.6 16V Edition 2000 (G) – Frontansicht, 27. April 2011, Velbert.jpg" by M 93, CC BY-SA 3.0 de, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Opel_Astra_1.6_16V_Edition_2000_(G)_%E2%80%93_Frontansicht,_27._April_2011,_Velbert.jpg
+rear_l: "Opel Astra 1.6 16V Edition 2000 (G) – Heckansicht, 27. April 2011, Velbert.jpg" by M 93, CC BY-SA 3.0 de, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Opel_Astra_1.6_16V_Edition_2000_(G)_%E2%80%93_Heckansicht,_27._April_2011,_Velbert.jpg

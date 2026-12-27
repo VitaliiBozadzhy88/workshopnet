@@ -1,0 +1,2 @@
+front_l: "2019 Tesla Model 3 Performance AWD Front.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Performance_AWD_Front.jpg
+rear_l: "2019 Tesla Model 3 Performance AWD Rear.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Performance_AWD_Rear.jpg

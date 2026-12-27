@@ -1,0 +1,2 @@
+front_r: "2018 Ford Transit Custom 300 Base 2.0 facelift.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_Ford_Transit_Custom_300_Base_2.0_facelift.jpg
+rear_r: "2020 Ford Transit Custom 300 Leader 2.0 Rear.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2020_Ford_Transit_Custom_300_Leader_2.0_Rear.jpg

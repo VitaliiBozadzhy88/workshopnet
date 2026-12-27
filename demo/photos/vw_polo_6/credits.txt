@@ -1,0 +1,2 @@
+rear_l: "2018 Volkswagen Polo R-Line TSi 1.0 Rear.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_R-Line_TSi_1.0_Rear.jpg
+front_r: "2018 Volkswagen Polo SE 1.0 Front.jpg" by Vauxford, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_SE_1.0_Front.jpg

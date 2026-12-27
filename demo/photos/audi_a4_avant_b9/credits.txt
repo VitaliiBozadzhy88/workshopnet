@@ -1,0 +1,2 @@
+front_l: "Audi A4 Avant B9 (FL) 1X7A6421.jpg" by Alexander Migl, CC BY-SA 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Audi_A4_Avant_B9_(FL)_1X7A6421.jpg
+rear_l: "Audi A4 Avant 3.0 TDI S-line (B9) – Heckansicht, 3. Januar 2016, Düsseldorf.jpg" by © M 93, CC BY-SA 3.0 de, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Audi_A4_Avant_3.0_TDI_S-line_(B9)_%E2%80%93_Heckansicht,_3._Januar_2016,_D%C3%BCsseldorf.jpg
